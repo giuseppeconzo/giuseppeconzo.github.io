@@ -10,20 +10,22 @@
 <meta property="og:url" content="https://giuseppeconzo.github.io/">
 <meta property="og:title" content="Giuseppe Conzo - Scientific CV">
 <meta property="og:description" content="Scientific and research activities of Independent Researcher Giuseppe Conzo">
-<meta property="og:image" content="IO_SCIENTIST_web_square.jpg">
+<meta property="og:image" content="https://giuseppeconzo.github.io/IO_SCIENTIST_web_square.jpg">
 
 <!-- Twitter Card (per Twitter / X) -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://giuseppeconzo.github.io/">
 <meta name="twitter:title" content="Giuseppe Conzo - Scientific CV">
 <meta name="twitter:description" content="Scientific and research activities of Independent Researcher Giuseppe Conzo">
-<meta name="twitter:image" content="IO_SCIENTIST_web_square.jpg">
+<meta name="twitter:image" content="https://giuseppeconzo.github.io/IO_SCIENTIST_web_square.jpg">
 
 <!-- SEO Meta Tags -->
 <meta name="description" content="Scientific Curriculum Vitae of Giuseppe Conzo, Independent Researcher specialized in Exoplanetology and Variable Stars. Contributor to TOI-6883Ab. Collaborator with TESS TFOP, NGTS and ESA ARIEL ExoClock.">
 <meta name="keywords" content="Giuseppe Conzo, Exoplanets, Esopianeti, NGTS, TESS, ExoClock, ESA ARIEL, Variable Stars, Astrophysics, Photometry, Scientific CV, Publications">
 <meta name="author" content="Giuseppe Conzo">
 <meta name="robots" content="index, follow">
+<link rel="canonical" href="https://giuseppeconzo.github.io/">
+<meta name="theme-color" content="#0B3D91">
 
 <!-- Dati Strutturati Schema.org (JSON-LD) per SEO Google -->
 <script type="application/ld+json">
@@ -36,11 +38,12 @@
     "@type": "EducationalOrganization",
     "name": "Gruppo Astrofili Palidoro"
   },
-  "url": "https://www.astrofilipalidoro.it",
+  "url": "https://giuseppeconzo.github.io/",
+  "identifier": "https://orcid.org/0000-0002-2412-1558",
   "sameAs": [
     "https://orcid.org/0000-0002-2412-1558",
     "https://www.facebook.com/pek81",
-    "http://instagram.com/giuseppe.conzo"
+    "https://www.instagram.com/giuseppe.conzo/"
   ],
   "knowsAbout": [
     "Exoplanets",
@@ -53,6 +56,15 @@
 }
 </script>
 
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('cv_lang_v3');
+    var browser = (navigator.language || 'en').toLowerCase();
+    document.documentElement.lang = (saved === 'it' || saved === 'en') ? saved : (browser.indexOf('it') === 0 ? 'it' : 'en');
+  } catch (e) { document.documentElement.lang = 'en'; }
+})();
+</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⭐</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
@@ -100,7 +112,7 @@ body { font-family: 'Inter', sans-serif; background: var(--bg-body); color: var(
 .orcid-icon { width: 14px !important; height: 14px !important; vertical-align: middle; margin-right: 4px; display: inline-block !important; }
 .header-text { z-index: 1; flex: 1; }
 .header h1 { font-size: 36px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 6px; }
-.header h2 { font-size: 14px; font-weight: 400; color: #A8C0FF; letter-spacing: 0.5px; margin-bottom: 12px; }
+.header .subtitle { font-size: 14px; font-weight: 400; color: #A8C0FF; letter-spacing: 0.5px; margin-bottom: 12px; }
 .header .meta { font-size: 11px; color: #D0DDFF; line-height: 1.6; }
 
 html[lang="it"] .lang-en { display: none !important; }
@@ -117,7 +129,7 @@ html[lang="en"] .lang-it { display: none !important; }
 .metric .num { font-size: 26px; font-weight: 700; display: block; }
 .metric .label { font-size: 9.5px; letter-spacing: 0.5px; color: #A8C0FF; text-transform: uppercase; margin-top: 2px; display: block; line-height: 1.3; }
 
-.body { display: grid; grid-template-columns: 300px 1fr; min-height: 800px; }
+.layout { display: grid; grid-template-columns: 300px 1fr; min-height: 800px; }
 .sidebar { background: var(--bg-sidebar); padding: 24px; border-right: 1px solid var(--border-color); transition: background 0.3s; }
 .main { padding: 28px; }
 
@@ -132,8 +144,8 @@ body.dark-theme .section-title { color: #60A5FA; border-bottom-color: #60A5FA; }
   margin-bottom: 20px;
   box-shadow: 0 2px 6px rgba(0,0,0,0.03);
 }
-.pub-category-container:nth-child(2) { background: var(--cat-bg-2); border-left: 4px solid var(--nasa-blue); }
-.pub-category-container:nth-child(3) { background: var(--cat-bg-3); border-left: 4px solid #8B5CF6; }
+.pub-category-container[data-publication-category="refereed"] { background: var(--cat-bg-2); border-left: 4px solid var(--nasa-blue); }
+.pub-category-container[data-publication-category="research-notes"] { background: var(--cat-bg-3); border-left: 4px solid #8B5CF6; }
 
 .subsection-title { 
   font-size: 11px; 
@@ -254,8 +266,8 @@ body.dark-theme .first-author-badge {
 .modal-overlay.active { display: flex; }
 .modal { background: var(--bg-card); color: var(--text-main); border-radius: 12px; width: 90%; max-width: 500px; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); border: 1px solid var(--border-color); position: relative; }
 .modal-close { position: absolute; top: 12px; right: 16px; font-size: 20px; font-weight: bold; cursor: pointer; color: var(--text-muted); }
-.modal h3 { color: var(--nasa-blue); font-size: 18px; margin-bottom: 8px; }
-body.dark-theme .modal h3 { color: #60A5FA; }
+.modal h2, .modal h3 { color: var(--nasa-blue); font-size: 18px; margin-bottom: 8px; }
+body.dark-theme .modal h2, body.dark-theme .modal h3 { color: #60A5FA; }
 .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; font-size: 11px; }
 .modal-grid div { background: var(--bg-sidebar); padding: 8px; border-radius: 6px; }
 .modal-grid strong { display: block; color: var(--text-muted); font-size: 9px; text-transform: uppercase; }
@@ -299,7 +311,7 @@ body.dark-theme .vsx-table a { color: #60A5FA; }
     margin: 0 !important; 
     background: #FFFFFF !important; 
   }
-  .controls-bar, .pub-toolbar, .pub-actions, .modal-overlay, #toast { 
+  .controls-bar, .pub-toolbar, .pub-actions, .modal-overlay, #toast, .pub-no-results {
     display: none !important; 
   }
   .header { 
@@ -309,7 +321,7 @@ body.dark-theme .vsx-table a { color: #60A5FA; }
     page-break-inside: avoid; 
   }
   .header h1 { font-size: 24px !important; color: #FFFFFF !important; }
-  .header h2 { color: #D0DDFF !important; font-size: 10.5px !important; }
+  .header .subtitle { color: #D0DDFF !important; font-size: 10.5px !important; }
   .header .profile-avatar { width: 80px !important; height: 80px !important; }
   .orcid-icon { width: 14px !important; height: 14px !important; vertical-align: middle !important; margin-right: 4px !important; display: inline-block !important; }
   
@@ -324,7 +336,7 @@ body.dark-theme .vsx-table a { color: #60A5FA; }
   .metric .num { font-size: 18px !important; }
   .metric .label { font-size: 7.5px !important; }
   
-  .body { 
+  .layout {
     display: grid !important; 
     grid-template-columns: 240px 1fr !important; 
     min-height: auto !important; 
@@ -369,48 +381,66 @@ body.dark-theme .vsx-table a { color: #60A5FA; }
   .print-qr-code { display: block !important; margin-top: 20px !important; page-break-inside: avoid; }
 }
 
-@media(max-width:800px){ .body { grid-template-columns: 1fr; } .metrics { grid-template-columns: repeat(2,1fr); } .header { flex-direction: column; text-align: center; } .controls-bar { top: 12px; right: 12px; } }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+[hidden] { display: none !important; }
+button, a, [role="button"] { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid #F59E0B; outline-offset: 2px; }
+.discovery-card:focus-visible, .timeline-item:focus-visible { outline: 3px solid #F59E0B; outline-offset: 2px; }
+.note-neutral { background: #E2E8F0 !important; color: #1A202C !important; }
+.category-note, .publications-updated { font-size: 10px; color: var(--text-muted); line-height: 1.5; margin: -6px 0 14px; }
+.publications-updated { text-align: right; margin: -8px 0 14px; font-style: italic; }
+.pub-no-results { font-size: 11px; color: var(--text-muted); border: 1px dashed var(--border-color); border-radius: 8px; padding: 14px; text-align: center; margin-bottom: 20px; }
+.modal-close { background: none; border: 0; line-height: 1; padding: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
+@media(max-width:800px){ .layout { grid-template-columns: 1fr; } .metrics { grid-template-columns: repeat(2,1fr); } .header { flex-direction: column; text-align: center; } .controls-bar { top: 12px; right: 12px; } }
 </style>
 </head>
 <body>
+<script>
+(function () {
+  try {
+    if (localStorage.getItem('cv_theme') === 'dark') document.body.classList.add('dark-theme');
+  } catch (e) {}
+})();
+</script>
 
 <div class="cv-container" id="cv-content-area">
-  <div class="header">
+  <header class="header">
     <div class="controls-bar">
-      <button class="ctrl-btn" onclick="toggleTheme()" id="theme-toggle">Dark Mode</button>
-      <button class="ctrl-btn" onclick="window.print()" title="Stampa standard / Print"><span class="lang-it">Stampa</span><span class="lang-en">Print</span></button>
-      <button class="ctrl-btn" onclick="downloadEuropeanPDF()" title="Scarica direttamente PDF A4 / Download European A4 PDF"><span class="lang-it">Scarica in PDF</span><span class="lang-en">PDF Download</span></button>
-      <button class="ctrl-btn" id="btn-it" onclick="switchLang('it')">IT</button>
-      <button class="ctrl-btn active" id="btn-en" onclick="switchLang('en')">EN</button>
+      <button type="button" class="ctrl-btn" onclick="toggleTheme()" id="theme-toggle" aria-pressed="false">Dark</button>
+      <button type="button" class="ctrl-btn" onclick="window.print()" title="Stampa standard / Print"><span class="lang-it">Stampa</span><span class="lang-en">Print</span></button>
+      <button type="button" class="ctrl-btn" onclick="downloadEuropeanPDF()" title="Scarica direttamente PDF A4 / Download European A4 PDF"><span class="lang-it">Scarica in PDF</span><span class="lang-en">PDF Download</span></button>
+      <button type="button" class="ctrl-btn" id="btn-it" aria-pressed="false" onclick="switchLang('it')">IT</button>
+      <button type="button" class="ctrl-btn" id="btn-en" aria-pressed="false" onclick="switchLang('en')">EN</button>
 <div style="flex-basis: 100%; height: 15px;"></div>	  
     </div>
 
-    <img src="IO_SCIENTIST_web_square.jpg" alt="Giuseppe Conzo" class="profile-avatar">
+    <img src="IO_SCIENTIST_web_square.jpg" alt="Portrait of Giuseppe Conzo" class="profile-avatar">
     <div class="header-text">
       <h1>GIUSEPPE CONZO</h1>
-      <h2>
-        <span class="lang-it">Gruppo Astrofili Palidoro • Ricercatore Indipendente — Esoplanetologia e Stelle Variabili</span>
-        <span class="lang-en">Gruppo Astrofili Palidoro • Independent Researcher — Exoplanetology and Variable Stars</span>
-      </h2>
+      <p class="subtitle"><span class="lang-it">Gruppo Astrofili Palidoro • Ricercatore Indipendente — Esoplanetologia e Stelle Variabili</span>
+        <span class="lang-en">Gruppo Astrofili Palidoro • Independent Researcher — Exoplanetology and Variable Stars</span></p>
       <div class="meta">
         <span class="lang-it">📍 Fiumicino (RM), Italia</span>
         <span class="lang-en">📍 Fiumicino (RM), Italy</span>
-        &nbsp;|&nbsp; ✉ giuseppe.conzo@astrofilipalidoro.it &nbsp;|&nbsp; <!-- 🔎 TESS TFOP & ExoClock ESA ARIEL<br> -->
+        &nbsp;|&nbsp; ✉ <a href="mailto:giuseppe.conzo@astrofilipalidoro.it" style="color: inherit;">giuseppe.conzo@astrofilipalidoro.it</a> &nbsp;|&nbsp; <!-- 🔎 TESS TFOP & ExoClock ESA ARIEL<br> -->
         <a href="https://orcid.org/0000-0002-2412-1558" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
           <img src="https://orcid.org/assets/vectors/orcid.logo.icon.svg" alt="ORCID iD" class="orcid-icon">ORCID: 0000-0002-2412-1558
         </a>
       </div>
     </div>
-  </div>
-  
-  <div class="metrics">
+  </header>
+
+  <section class="metrics" aria-label="Key metrics">
     <div class="metric">
-      <span class="num" id="metric-pubs-count">16 / 8</span>
+      <span class="num" id="metric-pubs-count">15 / 8</span>
       <span class="label lang-it">Pubblicazioni / 1° Autore</span>
       <span class="label lang-en">Publications / 1st Author</span>
     </div>
     <div class="metric">
-      <span class="num"><span id="metric-exo-count">-</span> / <span id="metric-vsx-count">-</span></span>
+      <span class="num"><span id="metric-exo-count">2</span> / <span id="metric-vsx-count">-</span></span>
       <span class="label lang-it">Esopianeti / Stelle Variabili</span>
       <span class="label lang-en">Exoplanets / Variable Stars</span>
     </div>
@@ -419,10 +449,10 @@ body.dark-theme .vsx-table a { color: #60A5FA; }
       <span class="label lang-it">Contributo ExoClock (Cataloghi III/IV)</span>
       <span class="label lang-en">ExoClock Contrib. (Catalogs III/IV)</span>
     </div>
-  </div>
+  </section>
 
-  <div class="body">
-    <div class="sidebar">
+  <div class="layout">
+    <aside class="sidebar" aria-label="Sidebar">
 
       <div class="ads-metrics-widget" id="ads-metrics-widget">
         <div class="widget-header">
@@ -440,32 +470,32 @@ body.dark-theme .vsx-table a { color: #60A5FA; }
           </div>
         </div>
         <div class="ads-widget-status" id="ads-widget-status">
-          <span class="lang-it">Live sync ORCID: 0000-0002-2412-1558</span>
-          <span class="lang-en">Live sync ORCID: 0000-0002-2412-1558</span>
+          <span class="lang-it">Valori inseriti manualmente; verifica su ORCID</span>
+          <span class="lang-en">Manually entered values; verify on ORCID</span>
         </div>
       </div>
 	
-      <div class="section-title">
+      <h2 class="section-title">
         🎓 <span class="lang-it">Istruzione</span><span class="lang-en">Education</span>
-      </div>
+      </h2>
       <div class="edu-card">
         <img src="https://upload.wikimedia.org/wikipedia/it/thumb/b/b5/Logo_Parthenope.png/180px-Logo_Parthenope.png" alt="Parthenope Logo" class="edu-logo" onerror="this.style.display='none'">
         <div class="edu-info">
-          <img style="float: left;" src="lp.jpg" width="30"><span class="lang-it">&nbsp;&nbsp;Università degli Studi di Napoli<br />&nbsp;&nbsp;"Parthenope"<br />&nbsp;&nbsp;<font color="#228B22">Laurea in Ingegneria delle<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Telecomunicazioni (Anno 2008)</span><span class="lang-en">&nbsp;&nbsp;<font color="black">Parthenope University<br />&nbsp;&nbsp;(Napoli)</font><br />&nbsp;&nbsp;<font color="#228B22">Telecommunications<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Engineering (Year 2008)</font></span>
+          <img style="float: left;" src="lp.jpg" width="30" alt=""><span class="lang-it">&nbsp;&nbsp;Università degli Studi di Napoli<br />&nbsp;&nbsp;"Parthenope"<br />&nbsp;&nbsp;<span style="color:#228B22">Laurea in Ingegneria delle<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Telecomunicazioni (Anno 2008)</span></span><span class="lang-en">&nbsp;&nbsp;<span style="color:inherit">Parthenope University<br />&nbsp;&nbsp;(Napoli)</span><br />&nbsp;&nbsp;<span style="color:#228B22">Telecommunications<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Engineering (Year 2008)</span></span>
         </div>
       </div>
 	  
-      <div class="section-title">
+      <h2 class="section-title">
         💬 <span class="lang-it">Lingue</span><span class="lang-en">Languages</span>
-      </div>
+      </h2>
       <ul class="list">
         <li>• <span class="lang-it">Italiano (Madrelingua)</span><span class="lang-en">Italian (Native speaker)</span></li>
         <li>• <span class="lang-it">Inglese (B2)</span><span class="lang-en">English (B2)</span></li>
       </ul>
 	
-      <div class="section-title">
+      <h2 class="section-title">
         🛠️ <span class="lang-it">Competenze</span><span class="lang-en">Skills</span>
-      </div>
+      </h2>
       <ul class="list">
         <li>• <span class="lang-it">Fotometria di Stelle Variabili</span><span class="lang-en">Variable Stars Photometry</span></li>
         <li>• <span class="lang-it">Fotometria di Transiti</span><span class="lang-en">Transits Photometry</span></li>
@@ -478,9 +508,9 @@ body.dark-theme .vsx-table a { color: #60A5FA; }
         <li>• <span class="lang-it">Pipeline TESS (Report Vetting)</span><span class="lang-en">TESS Pipeline (Vetting Report)</span></li>
       </ul>
 	  
-      <div class="section-title">
-        ⭐ <span class="lang-it">Esopianeti Scoperti (<span id="exo-discovered-count-it">-</span>)</span><span class="lang-en">Discovered Exoplanets (<span id="exo-discovered-count-en">-</span>)</span>
-      </div>
+      <h2 class="section-title">
+        ⭐ <span class="lang-it">Esopianeti Scoperti (<span id="exo-discovered-count-it">2</span>)</span><span class="lang-en">Discovered Exoplanets (<span id="exo-discovered-count-en">2</span>)</span>
+      </h2>
 <!--       <div class="discovery-card" onclick="openModal('gliese')">
         <div class="icon">🌍</div>
         <div class="name">Gliese 48 b (Ross 318 b)</div>
@@ -489,38 +519,38 @@ body.dark-theme .vsx-table a { color: #60A5FA; }
           <span class="lang-en">Temperate Super-Earth in Cassiopeia (Click for details)</span>
         </div>
       </div> -->
-      <div class="discovery-card" style="border-left-color:#FC3D21" onclick="openModal('toi')">
+      <article class="discovery-card" data-exoplanet-card style="border-left-color:#FC3D21" role="button" tabindex="0" aria-haspopup="dialog" aria-label="TOI-6883Ab" onclick="openModal('toi')" onkeydown="activateCard(event, this)">
         <div class="icon">🪐</div>
         <div class="name">TOI-6883Ab (TIC 393818343A b)</div>
         <div class="desc">
           <span class="lang-it">Gioviano Caldo nel Delfino (Clicca per dettagli)</span>
           <span class="lang-en">Hot Jupiter in Delphinus (Click for details)</span>
         </div>
-      </div>
-      <div class="discovery-card" style="border-left-color:#FC3D21" onclick="openModal('tic9066956')">
+      </article>
+      <article class="discovery-card" data-exoplanet-card style="border-left-color:#FC3D21" role="button" tabindex="0" aria-haspopup="dialog" aria-label="TIC 9066956 b" onclick="openModal('tic9066956')" onkeydown="activateCard(event, this)">
         <div class="icon">🪐</div>
         <div class="name">TIC 9066956 b (TIC 9066956.01)</div>
         <div class="desc">
           <span class="lang-it">Sub-Nettuno ultra-corto nel Deserto Nettuniano Caldo (Clicca per dettagli)</span>
           <span class="lang-en">Ultra-short-period Sub-Neptune in the Hot Neptunian Desert (Click for details)</span>
         </div>
-      </div>
+      </article>
 
-      <div class="section-title">
+      <h2 class="section-title">
         ✨ <span class="lang-it">Stelle Variabili scoperte (<span id="vsx-discovered-count-it">-</span>)</span><span class="lang-en">Discovered Variable Stars (<span id="vsx-discovered-count-en">-</span>)</span>
-      </div>
-      <div class="discovery-card" style="border-left-color: #2563EB;" onclick="openVsxModal()">
+      </h2>
+      <article class="discovery-card" style="border-left-color: #2563EB;" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Variable stars database" onclick="openVsxModal()" onkeydown="activateCard(event, this)">
         <div class="icon">📈</div>
         <div class="name"><span class="lang-it">Lista Scoperte</span><span class="lang-en">Discoveries List</span></div>
         <div class="desc">
           <span class="lang-it">Esplora il database (Clicca per aprire)</span>
           <span class="lang-en">Explore the database (Click to open)</span>
         </div>
-      </div>
+      </article>
 	  
-      <div class="section-title">
+      <h2 class="section-title">
         🏆 <span class="lang-it">Riconoscimenti</span><span class="lang-en">Awards & Honors</span>
-      </div>
+      </h2>
       <ul class="list" style="font-size: 10px; line-height: 1.4;">
 <!--         <li style="align-items: flex-start; margin-bottom: 8px;">
           <span class="badge">2023</span>
@@ -556,7 +586,8 @@ body.dark-theme .vsx-table a { color: #60A5FA; }
             <span class="lang-it"><strong>Citazione in Tesi di Laurea Triennale in Fisica</strong> (Università della Calabria, Relatrice: Prof.ssa Sandra Savaglio): Studio sulla Supernova 2023ixf basato anche sui contributi di ricerca pubblicati.</span>
             <span class="lang-en"><strong>Citation in BSc Physics Thesis</strong> (University of Calabria, Advisor: Prof. Sandra Savaglio): Study on Supernova 2023ixf referencing published research contributions.</span>
           </div>
-		<li style="align-items: flex-start; margin-bottom: 8px;">
+        </li>
+        <li style="align-items: flex-start; margin-bottom: 8px;">
           <span class="badge">2023</span>
           <div>
             <span class="lang-it"><strong>Riconoscimento negli Acknowledgments di Tesi Magistrale</strong> (Masaryk University, Marko Mesarč): Contributo alla caratterizzazione del pianeta extrasolare TOI-3856.</span>
@@ -570,7 +601,6 @@ body.dark-theme .vsx-table a { color: #60A5FA; }
             <span class="lang-en"><strong>Book Citation</strong>: Rosetta mission contribution featured in the book <em>"In viaggio tra asteroidi e comete"</em> (by Giordano Cevolani and Antonio Piazzolla).</span>
           </div>
         </li>
-        </li>
         <li style="align-items: flex-start;">
           <span class="badge">2017</span>
           <div>
@@ -581,9 +611,9 @@ body.dark-theme .vsx-table a { color: #60A5FA; }
       </ul>
 
       <!-- Conferenze, Talk e Leadership Scientifica -->
-      <div class="section-title">
+      <h2 class="section-title">
         🎤 <span class="lang-it">Conferenze & Leadership</span><span class="lang-en">Conferences & Leadership</span>
-      </div>
+      </h2>
       <ul class="list" style="font-size: 10px; line-height: 1.4;">
         <li style="align-items: flex-start; margin-bottom: 8px;">
           <span class="badge">Talk</span>
@@ -608,9 +638,9 @@ body.dark-theme .vsx-table a { color: #60A5FA; }
         </li>
       </ul>
 
-      <div class="section-title">
+      <h2 class="section-title">
         🤝 <span class="lang-it">Collaborazioni</span><span class="lang-en">Collaborations</span>
-      </div>
+      </h2>
       <!-- Collaborazioni con card grafiche e loghi -->
       <a href="https://nextgentransits.com/" target="_blank" rel="noopener noreferrer" class="collab-card">
         <div class="collab-icon">🔭</div>
@@ -648,77 +678,64 @@ body.dark-theme .vsx-table a { color: #60A5FA; }
         </div>
       </a>
 
-      <div class="section-title">📅 Timeline</div>
+      <h2 class="section-title">📅 Timeline</h2>
       <div class="timeline">
-        <div class="timeline-item" onclick="scrollToYear('2026')" data-timeline-year="2026">
-          <div class="timeline-left"><div class="dot"></div><div class="year">2026</div></div>
-          <div class="timeline-counts">
-            <span><strong class="count-num">0</strong> tot</span>
-            <span><strong class="ref-num">0</strong> Ref.</span>
-          </div>
+        <!-- TIMELINE:START -->
+        <div class="timeline-item" role="button" tabindex="0" data-timeline-years="2026" aria-label="2026: 4">
+          <span class="timeline-left"><span class="dot"></span><span class="year">2026</span></span>
+          <span class="timeline-counts"><span><strong class="count-num">4</strong> tot</span><span><strong class="ref-num">2</strong> Ref.</span></span>
         </div>
-        <div class="timeline-item" onclick="scrollToYear('2025')" data-timeline-year="2025">
-          <div class="timeline-left"><div class="dot"></div><div class="year">2025</div></div>
-          <div class="timeline-counts">
-            <span><strong class="count-num">0</strong> tot</span>
-            <span><strong class="ref-num">0</strong> Ref.</span>
-          </div>
+        <div class="timeline-item" role="button" tabindex="0" data-timeline-years="2025" aria-label="2025: 2">
+          <span class="timeline-left"><span class="dot"></span><span class="year">2025</span></span>
+          <span class="timeline-counts"><span><strong class="count-num">2</strong> tot</span><span><strong class="ref-num">1</strong> Ref.</span></span>
         </div>
-        <div class="timeline-item" onclick="scrollToYear('2024')" data-timeline-year="2024">
-          <div class="timeline-left"><div class="dot" style="background:#FC3D21"></div><div class="year">2024</div></div>
-          <div class="timeline-counts">
-            <span><strong class="count-num">0</strong> tot</span>
-            <span><strong class="ref-num">0</strong> Ref.</span>
-          </div>
+        <div class="timeline-item" role="button" tabindex="0" data-timeline-years="2024" aria-label="2024: 1">
+          <span class="timeline-left"><span class="dot" style="background:#FC3D21"></span><span class="year">2024</span></span>
+          <span class="timeline-counts"><span><strong class="count-num">1</strong> tot</span><span><strong class="ref-num">0</strong> Ref.</span></span>
         </div>
-        <div class="timeline-item" onclick="scrollToYear('2023')" data-timeline-year="2023">
-          <div class="timeline-left"><div class="dot" style="background:#718096"></div><div class="year">2023</div></div>
-          <div class="timeline-counts">
-            <span><strong class="count-num">0</strong> tot</span>
-            <span><strong class="ref-num">0</strong> Ref.</span>
-          </div>
+        <div class="timeline-item" role="button" tabindex="0" data-timeline-years="2023" aria-label="2023: 3">
+          <span class="timeline-left"><span class="dot" style="background:#718096"></span><span class="year">2023</span></span>
+          <span class="timeline-counts"><span><strong class="count-num">3</strong> tot</span><span><strong class="ref-num">2</strong> Ref.</span></span>
         </div>
-        <div class="timeline-item" onclick="scrollToYear('2022')" data-timeline-range="2022,2021,2020">
-          <div class="timeline-left"><div class="dot" style="background:#A0AEC0"></div><div class="year">2022-2020</div></div>
-          <div class="timeline-counts">
-            <span><strong class="count-num">0</strong> tot</span>
-            <span><strong class="ref-num">0</strong> Ref.</span>
-          </div>
+        <div class="timeline-item" role="button" tabindex="0" data-timeline-years="2022,2021,2020" aria-label="2022-2020: 5">
+          <span class="timeline-left"><span class="dot" style="background:#A0AEC0"></span><span class="year">2022-2020</span></span>
+          <span class="timeline-counts"><span><strong class="count-num">5</strong> tot</span><span><strong class="ref-num">1</strong> Ref.</span></span>
         </div>
+      <!-- TIMELINE:END -->
       </div>
 
       <!-- QR Code posizionato in fondo alla sidebar (dopo la timeline) -->
       <div class="print-qr-code">
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=90x90&data=https://www.astrofilipalidoro.it" alt="Web CV QR Code" style="width: 80px; height: 80px;">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=90x90&amp;data=https%3A%2F%2Fgiuseppeconzo.github.io%2F" alt="QR code for https://giuseppeconzo.github.io/" style="width: 80px; height: 80px;">
         <p style="font-size: 8px; color: #4A5568; margin-top: 4px;">
           <span class="lang-it">Scansiona per la versione web interattiva</span>
           <span class="lang-en">Scan for interactive web version</span>
         </p>
       </div>
 
-    </div>
-	
-    <div class="main">
-      <div class="section-title">
+    </aside>
+
+    <main class="main">
+      <h2 class="section-title">
         🎯 <span class="lang-it">Profilo Scientifico</span><span class="lang-en">Scientific Profile</span>
-      </div>
+      </h2>
       <div class="profile-text">
         <div class="lang-it">
           Ricercatore indipendente attivo all'interfaccia tra l'astronomia amatoriale avanzata e le collaborazioni di ricerca professionale internazionale. Specializzato nella validazione e caratterizzazione di candidati TESS tramite fotometria di transito ad alta precisione, nell'analisi dinamica di sistemi binari visivi che ospitano pianeti (ad es., TOI-6883AB) e nel contributo osservativo ai cataloghi di efemeridi omogenei per la missione ESA ARIEL nell'ambito del progetto ExoClock (1.070 efemeridi complessive nei cataloghi III e IV).
 <br><br>
-Autore di <span id="profile-total-pubs">16</span> articoli indicizzati su ADS/arXiv/VizieR tra il 2020 e il 2026, di cui <span id="profile-first-pubs">8</span> come primo autore (inclusi cataloghi e note di ricerca), corredati da contributi osservativi in grandi collaborazioni internazionali (AJ, ApJS, MNRAS) e lavori di rilevazione/caratterizzazione di esopianeti.
+Autore o coautore di <span id="profile-total-pubs">15</span> lavori tra il 2020 e il 2026, inclusi preprint e lavori accettati, di cui <span id="profile-first-pubs">8</span> come primo autore; altri <span id="profile-ack-pubs">2</span> contributi sono riconosciuti negli Acknowledgments e mostrati separatamente.
         </div>
         <div class="lang-en">
           Independent researcher working at the interface between advanced amateur astronomy and international professional research collaborations. Specialized in the validation and characterization of TESS candidates via high-precision transit photometry, dynamical analysis of visual binary systems hosting planets (e.g., TOI-6883AB), and observational contributions to homogeneous ephemerides catalogs for the ESA ARIEL mission within the ExoClock project (1,070 total ephemerides across Catalogs III and IV).
           <br><br>
-          Author of <span id="profile-total-pubs-en">16</span> ADS/arXiv/VizieR-indexed papers between 2020 and 2026, including <span id="profile-first-pubs-en">8</span> first-author works (including research notes and catalogs), alongside observational contributions to major international collaborations (AJ, ApJS, MNRAS) and exoplanet detection/characterization studies.
+          Author or co-author of <span id="profile-total-pubs-en">15</span> works between 2020 and 2026, including preprints and accepted works, <span id="profile-first-pubs-en">8</span> of them as first author; <span id="profile-ack-pubs-en">2</span> further contributions are recognized in the Acknowledgments and shown separately.
         </div>
       </div>
 
       <!-- Research Interests -->
-      <div class="section-title">
+      <h2 class="section-title">
         🔬 <span class="lang-it">Interessi di Ricerca</span><span class="lang-en">Research Interests</span>
-      </div>
+      </h2>
       <div class="interests-grid">
         <div class="interest-tag">🪐 <span class="lang-it">Rilevamento e caratterizzazione esopianeti</span><span class="lang-en">Exoplanet detection and characterization</span></div>
         <div class="interest-tag">🛰️ <span class="lang-it">Osservazioni di follow-up TESS & NGTS</span><span class="lang-en">TESS & NGTS follow-up observations</span></div>
@@ -731,9 +748,9 @@ Autore di <span id="profile-total-pubs">16</span> articoli indicizzati su ADS/ar
       </div>
 
       <!-- Rassegna Stampa & Media -->
-      <div class="section-title">
+      <h2 class="section-title">
         📰 <span class="lang-it">Rassegna Stampa & Media (Public Outreach)</span><span class="lang-en">Press & Media Coverage (Public Outreach)</span>
-      </div>
+      </h2>
       <div class="media-grid">
 <!--         <a href="https://www.uniparthenope.it/Portale-Ateneo/articolo/Dalla_Parthenope_alle_stelle__un26d6684593094960b6ff1d6a5977bc30" target="_blank" rel="noopener noreferrer" class="media-card">
           <div>
@@ -779,297 +796,542 @@ Autore di <span id="profile-total-pubs">16</span> articoli indicizzati su ADS/ar
         </a>
       </div>
 
-      <div class="section-title">
+      <h2 class="section-title">
         📚 
-        <span class="lang-it">Pubblicazioni – <span id="sec-total-pubs">16</span> lavori (<span id="sec-first-pubs">8</span> come primo autore)</span>
-        <span class="lang-en">Publications – <span id="sec-total-pubs-en">16</span> works (<span id="sec-first-pubs-en">8</span> first-author papers)</span>
-      </div>
+        <span class="lang-it">Pubblicazioni – <span id="sec-total-pubs">15</span> lavori (<span id="sec-first-pubs">8</span> come primo autore)</span>
+        <span class="lang-en">Publications – <span id="sec-total-pubs-en">15</span> works (<span id="sec-first-pubs-en">8</span> first-author papers)</span>
+      </h2>
 
       <div class="pub-toolbar">
-        <div class="pub-filters">
-          <button class="filter-btn active" onclick="filterPubs('all', this)"><span class="lang-it">Tutte</span><span class="lang-en">All</span></button>
-          <button class="filter-btn" onclick="filterPubs('first', this)"><span class="lang-it">Primo Autore</span><span class="lang-en">First Author</span></button>
-          <button class="filter-btn" onclick="filterPubs('discovery', this)"><span class="lang-it">Scoperte</span><span class="lang-en">Discoveries</span></button>
+        <div class="pub-filters" role="group" aria-label="Publication filters">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true" onclick="filterPubs('all', this)"><span class="lang-it">Tutte</span><span class="lang-en">All</span></button>
+          <button type="button" class="filter-btn" data-filter="first" aria-pressed="false" onclick="filterPubs('first', this)"><span class="lang-it">Primo Autore</span><span class="lang-en">First Author</span></button>
+          <button type="button" class="filter-btn" data-filter="discovery" aria-pressed="false" onclick="filterPubs('discovery', this)"><span class="lang-it">Scoperte</span><span class="lang-en">Discoveries</span></button>
         </div>
         <div style="display: flex; gap: 6px; align-items: center;">
-          <input type="text" id="search-bar" class="search-input" placeholder="🔍 Search..." onkeyup="applySearch()">
-          <button class="filter-btn" style="background: var(--nasa-blue); color: white;" onclick="downloadAllBibtex()" title="Scarica tutte le citazioni / Download all citations">
-            <span class="lang-it">📦 Scarica .bib</span><span class="lang-en">📦 Download .bib</span>
-          </button>
+          <label class="sr-only" for="search-bar"><span class="lang-it">Cerca nelle pubblicazioni</span><span class="lang-en">Search publications</span></label><input type="search" id="search-bar" class="search-input" placeholder="🔍 Search..." oninput="applySearch()">
+          <a class="filter-btn" style="background: var(--nasa-blue); color: white; text-decoration: none;" href="export-bibtex.bib" download="Giuseppe_Conzo_Publications.bib" title="Scarica tutte le citazioni / Download all citations"><span class="lang-it">📦 Scarica .bib</span><span class="lang-en">📦 Download .bib</span></a>
         </div>
       </div>
 
-      <!-- CATEGORIA 0: PREPRINT arXiv — ULTIMO LAVORO -->
-      <div class="pub-category-container">
-        <div class="subsection-title">
-          🆕 <span class="lang-it">Preprint arXiv — Ultimo lavoro (in corso di peer review)</span>
-          <span class="lang-en">arXiv Preprint — Latest work (under peer review)</span>
-        </div>
+      <p class="publications-updated"><span class="lang-it">Pubblicazioni aggiornate il <span id="publications-updated-it">14 dicembre 2026</span></span><span class="lang-en">Publications updated on <span id="publications-updated-en">December 14, 2026</span></span></p>
 
-        <div class="pub exoplanet-item" data-year="2026" data-first="false" data-discovery="true" data-refereed="false">
-          <div class="authors">
-            <span class="badge">2026</span> Velardo F., Conzo G.
-            <span class="note">⭐ <span class="lang-it">SCOPERTA</span><span class="lang-en">DISCOVERY</span></span>
-            <span class="note" style="background:#E2E8F0; color:#1A202C;"><span class="lang-it">Preprint</span><span class="lang-en">Preprint</span></span>
-          </div>
-          <div class="title"><a target="_blank" href="https://arxiv.org/abs/2612.10001">Independent Detection and Gaia DR4 Statistical Validation of TIC 9066956 b (TIC 9066956.01): An Ultra-Short-Period Sub-Neptune in the Hot Neptunian Desert Orbiting an Isolated M3.5V Dwarf</a></div>
-          <div class="journal">arXiv preprint, arXiv:2612.10001 [astro-ph.EP]</div>
-          <div class="doi">arXiv:2612.10001 | Submitted 6 Dec 2026 | Data: doi:10.5281/zenodo.24902147</div>
+      <!-- PUBLICATIONS:START -->
+      <section class="pub-category-container" data-publication-category="preprints" aria-labelledby="pub-category-preprints">
+        <h3 class="subsection-title" id="pub-category-preprints">🆕 <span class="lang-it">Preprint e lavori accettati</span><span class="lang-en">Preprints and accepted works</span></h3>
+        <article class="pub" id="pub-velardo-2026-tic-9066956-b" data-publication-id="velardo-2026-tic-9066956-b" data-year="2026" data-first="false" data-discovery="true" data-refereed="false" data-role="author" data-category="preprints">
+          <p class="authors"><span class="badge">2026</span> <span class="note">⭐ <span class="lang-it">SCOPERTA</span><span class="lang-en">DISCOVERY</span></span> <span class="note note-neutral"><span class="lang-it">Preprint</span><span class="lang-en">Preprint</span></span> Velardo F., Conzo G.</p>
+          <h4 class="title"><a href="https://arxiv.org/abs/2612.10001" target="_blank" rel="noopener noreferrer">Independent Detection and Gaia DR4 Statistical Validation of TIC 9066956 b (TIC 9066956.01): An Ultra-Short-Period Sub-Neptune in the Hot Neptunian Desert Orbiting an Isolated M3.5V Dwarf</a></h4>
+          <p class="journal">arXiv preprint <span class="note note-neutral"><span class="lang-it">Preprint; dati: DOI 10.5281/zenodo.24902147.</span><span class="lang-en">Preprint; data: DOI 10.5281/zenodo.24902147.</span></span></p>
+          <p class="doi">Data DOI: <a href="https://doi.org/10.5281/zenodo.24902147" target="_blank" rel="noopener noreferrer">10.5281/zenodo.24902147</a> | arXiv: <a href="https://arxiv.org/abs/2612.10001" target="_blank" rel="noopener noreferrer">2612.10001</a></p>
           <div class="pub-actions">
-            <button class="copy-btn" onclick="copyCitation(this, 'Velardo & Conzo, 2026, arXiv:2612.10001')"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
-            <button class="copy-btn" onclick="copyBibtexDynamic(this)">📦 BibTeX</button>
+            <button type="button" class="copy-btn" data-copy-citation="velardo-2026-tic-9066956-b"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
+            <button type="button" class="copy-btn" data-copy-bibtex="velardo-2026-tic-9066956-b">📦 BibTeX</button>
           </div>
-        </div>
-      </div>
+        </article>
 
-
-      <!-- CATEGORIA 1: ARTICOLI PEER-REVIEWED -->
-      <div class="pub-category-container">
-        <div class="subsection-title">
-          ⭐ <span class="lang-it">1. Articoli in Riviste Peer-Reviewed Internazionali (AJ, ApJS, MNRAS)</span>
-          <span class="lang-en">1. Refereed International Journal Articles (AJ, ApJS, MNRAS)</span>
-        </div>
-
-        <div class="pub" data-year="2026" data-first="false" data-discovery="false" data-refereed="true">
-          <div class="authors"><span class="badge">2026</span> Sha et al. (incl. Conzo G.)</div>
-          <div class="title"><a target="_blank" href="https://ui.adsabs.harvard.edu/abs/2026AJ....172..183S">The Occurrence Rate of Nearby Planetary Companions to Hot Jupiters</a></div>
-          <div class="journal">The Astronomical Journal, 172, 3, 183 <span class="note" style="background:#E2E8F0; color:#1A202C;"><span class="lang-it">Contributo osservativo / fotometria</span><span class="lang-en">Observational & photometry contribution</span></span></div>
-          <div class="doi">DOI: 10.3847/1538-3881/ae8bb0 | arXiv:2601.13302 | ADS: 2026AJ....172..183S</div>
+        <article class="pub" id="pub-heidari-2026-sophie-tess" data-publication-id="heidari-2026-sophie-tess" data-year="2026" data-first="false" data-discovery="false" data-refereed="false" data-role="author" data-category="preprints">
+          <p class="authors"><span class="badge">2026</span> <span class="note note-neutral"><span class="lang-it">Accettato</span><span class="lang-en">Accepted</span></span> Heidari N. et al. (incl. Conzo G.)</p>
+          <h4 class="title"><a href="https://arxiv.org/abs/2610.08584" target="_blank" rel="noopener noreferrer">SOPHIE and TESS characterization of fourteen TESS Objects of Interest: nine planetary systems and five low-mass stellar companions</a></h4>
+          <p class="journal">Astronomy &amp; Astrophysics (accepted); arXiv preprint <span class="note note-neutral"><span class="lang-it">Accettato in Astronomy &amp; Astrophysics.</span><span class="lang-en">Accepted in Astronomy &amp; Astrophysics.</span></span></p>
+          <p class="doi">arXiv: <a href="https://arxiv.org/abs/2610.08584" target="_blank" rel="noopener noreferrer">2610.08584</a></p>
           <div class="pub-actions">
-            <button class="copy-btn" onclick="copyCitation(this, 'Sha et al., 2026, AJ, 172, 183')"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
-            <button class="copy-btn" onclick="copyBibtexDynamic(this)">📦 BibTeX</button>
+            <button type="button" class="copy-btn" data-copy-citation="heidari-2026-sophie-tess"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
+            <button type="button" class="copy-btn" data-copy-bibtex="heidari-2026-sophie-tess">📦 BibTeX</button>
           </div>
-        </div>
+        </article>
+      </section>
 
-        <div class="pub" data-year="2026" data-first="false" data-discovery="false" data-refereed="true">
-          <div class="authors"><span class="badge">2026</span> Kokori A. et al. (incl. Conzo G.)</div>
-          <div class="title"><a target="_blank" href="https://ui.adsabs.harvard.edu/abs/2026ApJS..283....5K">ExoClock Project IV: A Homogeneous Catalog of 620 Updated Exoplanet Ephemerides</a></div>
-          <div class="journal">ApJS, 283, 1, 5 <span class="note" style="background:#E2E8F0; color:#1A202C;"><span class="lang-it">Contributo fotometria di transito (ExoClock)</span><span class="lang-en">Transit photometry contribution (ExoClock)</span></span></div>
-          <div class="doi">DOI: 10.3847/1538-4365/ae3238 | arXiv:2511.14407 | ADS: 2026ApJS..283....5K</div>
+      <section class="pub-category-container" data-publication-category="refereed" aria-labelledby="pub-category-refereed">
+        <h3 class="subsection-title" id="pub-category-refereed">⭐ <span class="lang-it">Articoli in riviste peer-reviewed internazionali</span><span class="lang-en">Refereed international journal articles</span></h3>
+        <article class="pub" id="pub-sha-2026-aj-172-183" data-publication-id="sha-2026-aj-172-183" data-year="2026" data-first="false" data-discovery="false" data-refereed="true" data-role="author" data-category="refereed">
+          <p class="authors"><span class="badge">2026</span> Sha L. et al. (incl. Conzo G.)</p>
+          <h4 class="title"><a href="https://ui.adsabs.harvard.edu/abs/2026AJ....172..183S" target="_blank" rel="noopener noreferrer">The Occurrence Rate of Nearby Planetary Companions to Hot Jupiters</a></h4>
+          <p class="journal">The Astronomical Journal, 172(3), 183 <span class="note note-neutral"><span class="lang-it">Contributo osservativo / fotometria.</span><span class="lang-en">Observational and photometry contribution.</span></span></p>
+          <p class="doi">DOI: <a href="https://doi.org/10.3847/1538-3881/ae8bb0" target="_blank" rel="noopener noreferrer">10.3847/1538-3881/ae8bb0</a> | arXiv: <a href="https://arxiv.org/abs/2601.13302" target="_blank" rel="noopener noreferrer">2601.13302</a> | ADS: <a href="https://ui.adsabs.harvard.edu/abs/2026AJ....172..183S" target="_blank" rel="noopener noreferrer">2026AJ....172..183S</a></p>
           <div class="pub-actions">
-            <button class="copy-btn" onclick="copyCitation(this, 'Kokori et al., 2026, ApJS, 283, 5')"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
-            <button class="copy-btn" onclick="copyBibtexDynamic(this)">📦 BibTeX</button>
+            <button type="button" class="copy-btn" data-copy-citation="sha-2026-aj-172-183"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
+            <button type="button" class="copy-btn" data-copy-bibtex="sha-2026-aj-172-183">📦 BibTeX</button>
           </div>
-        </div>
+        </article>
 
-        <div class="pub" data-year="2025" data-first="false" data-discovery="false" data-refereed="true">
-          <div class="authors"><span class="badge">2025</span> Fairnington T.R. et al. (incl. Conzo G.)</div>
-          <div class="title"><a target="_blank" href="https://ui.adsabs.harvard.edu/abs/2025MNRAS.540.1144F">The eccentricity distribution of warm sub-Saturns in TESS</a></div>
-          <div class="journal">MNRAS, 540, 1144-1162 <span class="note" style="background:#E2E8F0; color:#1A202C;"><span class="lang-it">Contributo osservativo</span><span class="lang-en">Observational contribution</span></span></div>
-          <div class="doi">DOI: 10.1093/mnras/staf759 | arXiv:2505.04106 | ADS: 2025MNRAS.540.1144F</div>
+        <article class="pub" id="pub-kokori-2026-exoclock-iv" data-publication-id="kokori-2026-exoclock-iv" data-year="2026" data-first="false" data-discovery="false" data-refereed="true" data-role="author" data-category="refereed">
+          <p class="authors"><span class="badge">2026</span> Kokori A. et al. (incl. Conzo G.)</p>
+          <h4 class="title"><a href="https://ui.adsabs.harvard.edu/abs/2026ApJS..283....5K" target="_blank" rel="noopener noreferrer">ExoClock Project IV: A Homogeneous Catalog of 620 Updated Exoplanet Ephemerides</a></h4>
+          <p class="journal">The Astrophysical Journal Supplement Series, 283(1), 5 <span class="note note-neutral"><span class="lang-it">Contributo di fotometria di transito (ExoClock).</span><span class="lang-en">Transit photometry contribution (ExoClock).</span></span></p>
+          <p class="doi">DOI: <a href="https://doi.org/10.3847/1538-4365/ae3238" target="_blank" rel="noopener noreferrer">10.3847/1538-4365/ae3238</a> | arXiv: <a href="https://arxiv.org/abs/2511.14407" target="_blank" rel="noopener noreferrer">2511.14407</a> | ADS: <a href="https://ui.adsabs.harvard.edu/abs/2026ApJS..283....5K" target="_blank" rel="noopener noreferrer">2026ApJS..283....5K</a></p>
           <div class="pub-actions">
-            <button class="copy-btn" onclick="copyCitation(this, 'Fairnington et al., 2025, MNRAS, 540, 1144')"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
-            <button class="copy-btn" onclick="copyBibtexDynamic(this)">📦 BibTeX</button>
+            <button type="button" class="copy-btn" data-copy-citation="kokori-2026-exoclock-iv"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
+            <button type="button" class="copy-btn" data-copy-bibtex="kokori-2026-exoclock-iv">📦 BibTeX</button>
           </div>
-        </div>
-		
-        <div class="pub" data-year="2024" data-first="false" data-discovery="false" data-refereed="true">
-          <div class="authors"><span class="badge" style="background:#FC3D21">2024</span> NGTS Collaboration et al. (incl. Conzo G. only in Acknowledgments)</div>
-          <div class="title"><a target="_blank" href="https://ui.adsabs.harvard.edu/abs/2024AJ....167..238O">Planet Hunters NGTS: New Planet Candidates from a Citizen Science Search of the Next Generation Transit Survey Public Data</a></div>
-          <div class="journal">The Astronomical Journal, 167, 5, 222 <span class="note" style="background:#E2E8F0; color:#1A202C;"><span class="lang-it">Contributo osservativo / Acknowledgments</span><span class="lang-en">Observational contribution / Acknowledgments</span></span></div>
-          <div class="doi">DOI: 10.3847/1538-3881/ad32c8 | arXiv:2403.11979 | ADS: 2024AJ....167..222W</div>
+        </article>
+
+        <article class="pub" id="pub-fairnington-2025-mnras-540-1144" data-publication-id="fairnington-2025-mnras-540-1144" data-year="2025" data-first="false" data-discovery="false" data-refereed="true" data-role="author" data-category="refereed">
+          <p class="authors"><span class="badge">2025</span> Fairnington T. R. et al. (incl. Conzo G.)</p>
+          <h4 class="title"><a href="https://ui.adsabs.harvard.edu/abs/2025MNRAS.540.1144F" target="_blank" rel="noopener noreferrer">The eccentricity distribution of warm sub-Saturns in TESS</a></h4>
+          <p class="journal">Monthly Notices of the Royal Astronomical Society, 540(1), 1144-1162 <span class="note note-neutral"><span class="lang-it">Contributo osservativo.</span><span class="lang-en">Observational contribution.</span></span></p>
+          <p class="doi">DOI: <a href="https://doi.org/10.1093/mnras/staf759" target="_blank" rel="noopener noreferrer">10.1093/mnras/staf759</a> | arXiv: <a href="https://arxiv.org/abs/2505.04106" target="_blank" rel="noopener noreferrer">2505.04106</a> | ADS: <a href="https://ui.adsabs.harvard.edu/abs/2025MNRAS.540.1144F" target="_blank" rel="noopener noreferrer">2025MNRAS.540.1144F</a></p>
           <div class="pub-actions">
-            <button class="copy-btn" onclick="copyCitation(this, 'NGTS Collaboration et al., 2024, AJ, 167, 222')"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
-            <button class="copy-btn" onclick="copyBibtexDynamic(this)">📦 BibTeX</button>
+            <button type="button" class="copy-btn" data-copy-citation="fairnington-2025-mnras-540-1144"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
+            <button type="button" class="copy-btn" data-copy-bibtex="fairnington-2025-mnras-540-1144">📦 BibTeX</button>
           </div>
-        </div>
+        </article>
 
-        <div class="pub" data-year="2023" data-first="false" data-discovery="false" data-refereed="true">
-          <div class="authors"><span class="badge" style="background:#718096">2023</span> Kokori A. et al. (incl. Conzo G.)</div>
-          <div class="title"><a target="_blank" href="https://ui.adsabs.harvard.edu/abs/2023ApJS..265....4K">ExoClock III: 450 New Exoplanet Ephemerides</a></div>
-          <div class="journal">ApJS, 265, 1, 4 <span class="note" style="background:#E2E8F0; color:#1A202C;"><span class="lang-it">Contributo fotometria di transito (ExoClock)</span><span class="lang-en">Transit photometry contribution (ExoClock)</span></span></div>
-          <div class="doi">DOI: 10.3847/1538-4365/ac9da4 | arXiv:2209.09673 | ADS: 2023ApJS..265....4K</div>
+        <article class="pub" id="pub-kokori-2023-exoclock-iii" data-publication-id="kokori-2023-exoclock-iii" data-year="2023" data-first="false" data-discovery="false" data-refereed="true" data-role="author" data-category="refereed">
+          <p class="authors"><span class="badge">2023</span> Kokori A. et al. (incl. Conzo G.)</p>
+          <h4 class="title"><a href="https://ui.adsabs.harvard.edu/abs/2023ApJS..265....4K" target="_blank" rel="noopener noreferrer">ExoClock Project. III. 450 New Exoplanet Ephemerides from Ground and Space Observations</a></h4>
+          <p class="journal">The Astrophysical Journal Supplement Series, 265(1), 4 <span class="note note-neutral"><span class="lang-it">Contributo di fotometria di transito (ExoClock).</span><span class="lang-en">Transit photometry contribution (ExoClock).</span></span></p>
+          <p class="doi">DOI: <a href="https://doi.org/10.3847/1538-4365/ac9da4" target="_blank" rel="noopener noreferrer">10.3847/1538-4365/ac9da4</a> | arXiv: <a href="https://arxiv.org/abs/2209.09673" target="_blank" rel="noopener noreferrer">2209.09673</a> | ADS: <a href="https://ui.adsabs.harvard.edu/abs/2023ApJS..265....4K" target="_blank" rel="noopener noreferrer">2023ApJS..265....4K</a></p>
           <div class="pub-actions">
-            <button class="copy-btn" onclick="copyCitation(this, 'Kokori et al., 2023, ApJS, 265, 4')"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
-            <button class="copy-btn" onclick="copyBibtexDynamic(this)">📦 BibTeX</button>
+            <button type="button" class="copy-btn" data-copy-citation="kokori-2023-exoclock-iii"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
+            <button type="button" class="copy-btn" data-copy-bibtex="kokori-2023-exoclock-iii">📦 BibTeX</button>
           </div>
-        </div>
-      </div>
+        </article>
+      </section>
 
-
-      <!-- CATEGORIA 2: NOTE DI RICERCA E CATALOGHI (RNAAS) -->
-      <div class="pub-category-container">
-        <div class="subsection-title">
-          📝 <span class="lang-it">2. Note di Ricerca e Brevi Contributi (RNAAS — Revisione Editoriale)</span>
-          <span class="lang-en">2. Research Notes and Short Contributions (RNAAS — Editorial Review)</span>
-        </div>
-
-        <div class="pub" data-year="2025" data-first="true" data-discovery="true" data-refereed="false">
-          <div class="authors">
-            <span class="badge">2025</span> Conzo G., Campos F., Conti F., Sharp I. 
-            <span class="first-author-badge">★ <span class="lang-it">1° Autore</span><span class="lang-en">1st Author</span></span>
-            <span class="note">⭐ <span class="lang-it">SCOPERTA</span><span class="lang-en">DISCOVERY</span></span>
-          </div>
-          <div class="title"><a target="_blank" href="https://ui.adsabs.harvard.edu/abs/2025RNAAS...9..139C">Characterization of the Visual Binary TOI-6883AB and Dynamical Implications for TOI-6883Ab</a></div>
-          <div class="journal">RNAAS, 9, 6, 139</div>
-          <div class="doi">DOI: 10.3847/2515-5172/ade25d | arXiv:2506.08798 | ADS: 2025RNAAS...9..139C</div>
+      <section class="pub-category-container" data-publication-category="research-notes" aria-labelledby="pub-category-research-notes">
+        <h3 class="subsection-title" id="pub-category-research-notes">📝 <span class="lang-it">Note di ricerca e brevi contributi (RNAAS)</span><span class="lang-en">Research notes and short contributions (RNAAS)</span></h3>
+        <article class="pub" id="pub-conzo-2025-rnaas-9-139" data-publication-id="conzo-2025-rnaas-9-139" data-year="2025" data-first="true" data-discovery="true" data-refereed="false" data-role="author" data-category="research-notes">
+          <p class="authors"><span class="badge">2025</span> <span class="first-author-badge">★ <span class="lang-it">1° Autore</span><span class="lang-en">1st Author</span></span> <span class="note">⭐ <span class="lang-it">SCOPERTA</span><span class="lang-en">DISCOVERY</span></span> Conzo G., Campos F., Conti F., Sharp I.</p>
+          <h4 class="title"><a href="https://ui.adsabs.harvard.edu/abs/2025RNAAS...9..139C" target="_blank" rel="noopener noreferrer">Characterization of the Visual Binary TOI-6883AB and its Dynamical Implications for the Planetary Companion TOI-6883Ab</a></h4>
+          <p class="journal">Research Notes of the American Astronomical Society, 9(6), 139</p>
+          <p class="doi">DOI: <a href="https://doi.org/10.3847/2515-5172/ade25d" target="_blank" rel="noopener noreferrer">10.3847/2515-5172/ade25d</a> | arXiv: <a href="https://arxiv.org/abs/2506.08798" target="_blank" rel="noopener noreferrer">2506.08798</a> | ADS: <a href="https://ui.adsabs.harvard.edu/abs/2025RNAAS...9..139C" target="_blank" rel="noopener noreferrer">2025RNAAS...9..139C</a></p>
           <div class="pub-actions">
-            <button class="copy-btn" onclick="copyCitation(this, 'Conzo et al., 2025, RNAAS, 9, 139')"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
-            <button class="copy-btn" onclick="copyBibtexDynamic(this)">📦 BibTeX</button>
+            <button type="button" class="copy-btn" data-copy-citation="conzo-2025-rnaas-9-139"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
+            <button type="button" class="copy-btn" data-copy-bibtex="conzo-2025-rnaas-9-139">📦 BibTeX</button>
           </div>
-        </div>
+        </article>
 
-        <div class="pub exoplanet-item" data-year="2024" data-first="true" data-discovery="true" data-refereed="false">
-          <div class="authors">
-            <span class="badge" style="background:#FC3D21">2024</span> Conzo G., Moriconi M. 
-            <span class="first-author-badge">★ <span class="lang-it">1° Autore</span><span class="lang-en">1st Author</span></span>
-            <span class="note">⭐ <span class="lang-it">SCOPERTA</span><span class="lang-en">DISCOVERY</span></span>
-          </div>
-          <div class="title"><a target="_blank" href="https://ui.adsabs.harvard.edu/abs/2024RNAAS...8...53C">TOI-6883.01: A Single-transit Planet Candidate Detected from TESS</a></div>
-          <div class="journal">RNAAS, 8, 2, 53</div>
-          <div class="doi">DOI: 10.3847/2515-5172/ad2c85 | ADS: 2024RNAAS...8...53C</div>
+        <article class="pub" id="pub-conzo-2024-rnaas-8-53" data-publication-id="conzo-2024-rnaas-8-53" data-year="2024" data-first="true" data-discovery="true" data-refereed="false" data-role="author" data-category="research-notes">
+          <p class="authors"><span class="badge">2024</span> <span class="first-author-badge">★ <span class="lang-it">1° Autore</span><span class="lang-en">1st Author</span></span> <span class="note">⭐ <span class="lang-it">SCOPERTA</span><span class="lang-en">DISCOVERY</span></span> Conzo G., Moriconi M.</p>
+          <h4 class="title"><a href="https://ui.adsabs.harvard.edu/abs/2024RNAAS...8...53C" target="_blank" rel="noopener noreferrer">TOI-6883.01: A Single-transit Planet Candidate Detected from TESS</a></h4>
+          <p class="journal">Research Notes of the American Astronomical Society, 8(2), 53</p>
+          <p class="doi">DOI: <a href="https://doi.org/10.3847/2515-5172/ad2c85" target="_blank" rel="noopener noreferrer">10.3847/2515-5172/ad2c85</a> | ADS: <a href="https://ui.adsabs.harvard.edu/abs/2024RNAAS...8...53C" target="_blank" rel="noopener noreferrer">2024RNAAS...8...53C</a></p>
           <div class="pub-actions">
-            <button class="copy-btn" onclick="copyCitation(this, 'Conzo & Moriconi, 2024, RNAAS, 8, 53')"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
-            <button class="copy-btn" onclick="copyBibtexDynamic(this)">📦 BibTeX</button>
+            <button type="button" class="copy-btn" data-copy-citation="conzo-2024-rnaas-8-53"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
+            <button type="button" class="copy-btn" data-copy-bibtex="conzo-2024-rnaas-8-53">📦 BibTeX</button>
           </div>
-        </div>
+        </article>
 
-        <div class="pub" data-year="2022" data-first="true" data-discovery="true" data-refereed="false">
-          <div class="authors">
-            <span class="badge" style="background:#A0AEC0">2022</span> Conzo G., Moriconi M., Peretto I. 
-            <span class="first-author-badge">★ <span class="lang-it">1° Autore</span><span class="lang-en">1st Author</span></span>
-            <span class="note">⭐ <span class="lang-it">SCOPERTA</span><span class="lang-en">DISCOVERY</span></span>
-          </div>
-          <div class="title"><a target="_blank" href="https://ui.adsabs.harvard.edu/abs/2022RNAAS...6..275C">HD 345723: RS Canum Venaticorum Variable Star Detected with TESS Data</a></div>
-          <div class="journal">RNAAS, 7, 275</div>
-          <div class="doi">ADS: 2022RNAAS...6..275C</div>
+        <article class="pub" id="pub-conzo-2022-rnaas-6-275" data-publication-id="conzo-2022-rnaas-6-275" data-year="2022" data-first="true" data-discovery="true" data-refereed="false" data-role="author" data-category="research-notes">
+          <p class="authors"><span class="badge">2022</span> <span class="first-author-badge">★ <span class="lang-it">1° Autore</span><span class="lang-en">1st Author</span></span> <span class="note">⭐ <span class="lang-it">SCOPERTA</span><span class="lang-en">DISCOVERY</span></span> Conzo G., Moriconi M., Peretto I.</p>
+          <h4 class="title"><a href="https://ui.adsabs.harvard.edu/abs/2022RNAAS...6..275C" target="_blank" rel="noopener noreferrer">HD 345723: RS Canum Venaticorum Variable Star Detected with TESS Data</a></h4>
+          <p class="journal">Research Notes of the American Astronomical Society, 6(12), 275</p>
+          <p class="doi">DOI: <a href="https://doi.org/10.3847/2515-5172/acad04" target="_blank" rel="noopener noreferrer">10.3847/2515-5172/acad04</a> | ADS: <a href="https://ui.adsabs.harvard.edu/abs/2022RNAAS...6..275C" target="_blank" rel="noopener noreferrer">2022RNAAS...6..275C</a></p>
           <div class="pub-actions">
-            <button class="copy-btn" onclick="copyCitation(this, 'Conzo et al., 2022, RNAAS, 7, 275')"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
-            <button class="copy-btn" onclick="copyBibtexDynamic(this)">📦 BibTeX</button>
+            <button type="button" class="copy-btn" data-copy-citation="conzo-2022-rnaas-6-275"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
+            <button type="button" class="copy-btn" data-copy-bibtex="conzo-2022-rnaas-6-275">📦 BibTeX</button>
           </div>
-        </div>
-      </div>
+        </article>
+      </section>
 
-
-      <!-- CATEGORIA 3: RIVISTE APERTE, ASSOCIATIVE E NOTE ASTRONOMICHE -->
-      <div class="pub-category-container">
-        <div class="subsection-title">
-          📖 <span class="lang-it">3. Riviste Aperte Peer-Reviewed, Associazioni e Note Astronomiche (OEJV, Astronomia UAI, TNSAN)</span>
-          <span class="lang-en">3. Refereed Open Journals, Associations & Astronomical Notes (OEJV, Astronomia UAI, TNSAN)</span>
-        </div>
-
-<!--         <div class="pub exoplanet-item" data-year="2026" data-first="true" data-discovery="true" data-refereed="true">
-          <div class="authors">
-            <span class="badge">2026</span> Conzo G., Moriconi M., Correa S.A. 
-            <span class="first-author-badge">★ <span class="lang-it">1° Autore</span><span class="lang-en">1st Author</span></span>
-            <span class="note">⭐ <span class="lang-it">SCOPERTA</span><span class="lang-en">DISCOVERY</span></span>
-          </div>
-          <div class="title"><a target="_blank" href="https://ui.adsabs.harvard.edu/abs/2026OEJV..273....1C">Detection and characterization of the temperate super-earth Gliese 48 b</a></div>
-          <div class="journal">Open European Journal on Variable Stars (OEJV), 273, 1-18</div>
-          <div class="doi">DOI: 10.5817/OEJV2026-0273 | arXiv:2605.11123 | ADS: 2026OEJV..273....1C</div>
+      <section class="pub-category-container" data-publication-category="open-journals" aria-labelledby="pub-category-open-journals">
+        <h3 class="subsection-title" id="pub-category-open-journals">📖 <span class="lang-it">Riviste aperte, associative e note astronomiche</span><span class="lang-en">Open journals, association journals and astronomical notes</span></h3>
+        <article class="pub" id="pub-bianciardi-2023-tnsan-213-1" data-publication-id="bianciardi-2023-tnsan-213-1" data-year="2023" data-first="false" data-discovery="false" data-refereed="false" data-role="author" data-category="open-journals">
+          <p class="authors"><span class="badge">2023</span> Bianciardi G. et al. (incl. Conzo G.)</p>
+          <h4 class="title"><a href="https://ui.adsabs.harvard.edu/abs/2023TNSAN.213....1B" target="_blank" rel="noopener noreferrer">Multiband Photometry Evolution in the First Weeks of SN 2023ixf, a possible II-L Subtype Supernova</a></h4>
+          <p class="journal">Transient Name Server AstroNote, 213, 1</p>
+          <p class="doi">DOI: <a href="https://doi.org/10.48550/arXiv.2307.05612" target="_blank" rel="noopener noreferrer">10.48550/arXiv.2307.05612</a> | arXiv: <a href="https://arxiv.org/abs/2307.05612" target="_blank" rel="noopener noreferrer">2307.05612</a> | ADS: <a href="https://ui.adsabs.harvard.edu/abs/2023TNSAN.213....1B" target="_blank" rel="noopener noreferrer">2023TNSAN.213....1B</a></p>
           <div class="pub-actions">
-            <button class="copy-btn" onclick="copyCitation(this, 'Conzo et al., 2026, OEJV, 273, 1-18')"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
-            <button class="copy-btn" onclick="copyBibtexDynamic(this)">📦 BibTeX</button>
+            <button type="button" class="copy-btn" data-copy-citation="bianciardi-2023-tnsan-213-1"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
+            <button type="button" class="copy-btn" data-copy-bibtex="bianciardi-2023-tnsan-213-1">📦 BibTeX</button>
           </div>
-        </div> -->
+        </article>
 
-        <div class="pub" data-year="2024" data-first="false" data-discovery="false" data-refereed="true">
-          <div class="authors"><span class="badge" style="background:#FC3D21">2024</span> Mesarč M., Hambálek Ľ. (incl. Conzo G. only in Acknowledgments)</div>
-          <div class="title"><a target="_blank" href="https://ui.adsabs.harvard.edu/abs/2024CoSka..54b.219M/abstract">Validation of selected TESS exoplanetary candidates</a></div>
-          <div class="journal">Contributions of the Astronomical Observatory Skalnaté Pleso, vol. 54, no. 2, p. 219-227</div>
-          <div class="doi">DOI: 10.31577/caosp.2024.54.2.219 | ADS: 2024CoSka..54b.219M</div>
+        <article class="pub" id="pub-conzo-2023-oevj-235-1" data-publication-id="conzo-2023-oevj-235-1" data-year="2023" data-first="true" data-discovery="true" data-refereed="true" data-role="author" data-category="open-journals">
+          <p class="authors"><span class="badge">2023</span> <span class="first-author-badge">★ <span class="lang-it">1° Autore</span><span class="lang-en">1st Author</span></span> <span class="note">⭐ <span class="lang-it">SCOPERTA</span><span class="lang-en">DISCOVERY</span></span> Conzo G., Moriconi M., Peretto I.</p>
+          <h4 class="title"><a href="https://ui.adsabs.harvard.edu/abs/2023OEJV..235....1C" target="_blank" rel="noopener noreferrer">Candidate triple-star system with ellipsoidal components detected in Vulpecula through TESS photometry</a></h4>
+          <p class="journal">Open European Journal on Variable Stars, 235, 1-9</p>
+          <p class="doi">DOI: <a href="https://doi.org/10.5817/OEJV2023-0235" target="_blank" rel="noopener noreferrer">10.5817/OEJV2023-0235</a> | arXiv: <a href="https://arxiv.org/abs/2302.05778" target="_blank" rel="noopener noreferrer">2302.05778</a> | ADS: <a href="https://ui.adsabs.harvard.edu/abs/2023OEJV..235....1C" target="_blank" rel="noopener noreferrer">2023OEJV..235....1C</a></p>
           <div class="pub-actions">
-            <button class="copy-btn" onclick="copyCitation(this, 'Mesarč et al., 2024, CoSka, 54, 219-227')"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
-            <button class="copy-btn" onclick="copyBibtexDynamic(this)">📦 BibTeX</button>
+            <button type="button" class="copy-btn" data-copy-citation="conzo-2023-oevj-235-1"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
+            <button type="button" class="copy-btn" data-copy-bibtex="conzo-2023-oevj-235-1">📦 BibTeX</button>
           </div>
-        </div>
+        </article>
 
-        <div class="pub" data-year="2023" data-first="false" data-discovery="false" data-refereed="false">
-          <div class="authors"><span class="badge" style="background:#718096">2023</span> Bianciardi G. et al. (incl. Conzo G.)</div>
-          <div class="title"><a target="_blank" href="https://ui.adsabs.harvard.edu/abs/2023TNSAN.213....1B">Multiband Photometry Evolution in the First Weeks of SN 2023ixf</a></div>
-          <div class="journal">Transient Name Server AstroNote (TNSAN), 213, 1</div>
-          <div class="doi">arXiv:2307.05612 | ADS: 2023TNSAN.213....1B</div>
+        <article class="pub" id="pub-conzo-2022-oevj-229-1" data-publication-id="conzo-2022-oevj-229-1" data-year="2022" data-first="true" data-discovery="true" data-refereed="true" data-role="author" data-category="open-journals">
+          <p class="authors"><span class="badge">2022</span> <span class="first-author-badge">★ <span class="lang-it">1° Autore</span><span class="lang-en">1st Author</span></span> <span class="note">⭐ <span class="lang-it">SCOPERTA</span><span class="lang-en">DISCOVERY</span></span> Conzo G., Moriconi M., Marotta P. G.</p>
+          <h4 class="title"><a href="https://ui.adsabs.harvard.edu/abs/2022OEJV..229....1C" target="_blank" rel="noopener noreferrer">New Semiregular Variable Star Near The Wizard Nebula - Evolution of the Red Giant MACOMP_V1</a></h4>
+          <p class="journal">Open European Journal on Variable Stars, 229, 1-8</p>
+          <p class="doi">DOI: <a href="https://doi.org/10.5817/OEJV2022-0229" target="_blank" rel="noopener noreferrer">10.5817/OEJV2022-0229</a> | arXiv: <a href="https://arxiv.org/abs/2206.04926" target="_blank" rel="noopener noreferrer">2206.04926</a> | ADS: <a href="https://ui.adsabs.harvard.edu/abs/2022OEJV..229....1C" target="_blank" rel="noopener noreferrer">2022OEJV..229....1C</a></p>
           <div class="pub-actions">
-            <button class="copy-btn" onclick="copyCitation(this, 'Bianciardi et al., 2023, TNSAN, 213, 1')"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
-            <button class="copy-btn" onclick="copyBibtexDynamic(this)">📦 BibTeX</button>
+            <button type="button" class="copy-btn" data-copy-citation="conzo-2022-oevj-229-1"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
+            <button type="button" class="copy-btn" data-copy-bibtex="conzo-2022-oevj-229-1">📦 BibTeX</button>
           </div>
-        </div>
+        </article>
 
-        <div class="pub" data-year="2023" data-first="true" data-discovery="true" data-refereed="true">
-          <div class="authors">
-            <span class="badge" style="background:#718096">2023</span> Conzo G., Moriconi M., Peretto I. 
-            <span class="first-author-badge">★ <span class="lang-it">1° Autore</span><span class="lang-en">1st Author</span></span>
-            <span class="note">⭐ <span class="lang-it">SCOPERTA</span><span class="lang-en">DISCOVERY</span></span>
-          </div>
-          <div class="title"><a target="_blank" href="https://ui.adsabs.harvard.edu/abs/2023OEJV..235....1C">Candidate triple-star system with ellipsoidal components detected in Vulpecula</a></div>
-          <div class="journal">OEJV, 235, 1-9</div>
-          <div class="doi">DOI: 10.5817/OEJV2023-0235 | arXiv:2302.05778</div>
+        <article class="pub" id="pub-conzo-2021-uai-3-44" data-publication-id="conzo-2021-uai-3-44" data-year="2021" data-first="true" data-discovery="true" data-refereed="false" data-role="author" data-category="open-journals">
+          <p class="authors"><span class="badge">2021</span> <span class="first-author-badge">★ <span class="lang-it">1° Autore</span><span class="lang-en">1st Author</span></span> <span class="note">⭐ <span class="lang-it">SCOPERTA</span><span class="lang-en">DISCOVERY</span></span> Conzo G., Moriconi M., Spaziani G. et al.</p>
+          <h4 class="title"><a href="https://ui.adsabs.harvard.edu/abs/2021AsUAI...3...44C" target="_blank" rel="noopener noreferrer">New seven short-period variable stars in Cassiopea</a></h4>
+          <p class="journal">Astronomia. La rivista dell’Unione Astrofili Italiani, N. 3, 44-51</p>
+          <p class="doi">ADS: <a href="https://ui.adsabs.harvard.edu/abs/2021AsUAI...3...44C" target="_blank" rel="noopener noreferrer">2021AsUAI...3...44C</a></p>
           <div class="pub-actions">
-            <button class="copy-btn" onclick="copyCitation(this, 'Conzo et al., 2023, OEJV, 235, 1-9')"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
-            <button class="copy-btn" onclick="copyBibtexDynamic(this)">📦 BibTeX</button>
+            <button type="button" class="copy-btn" data-copy-citation="conzo-2021-uai-3-44"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
+            <button type="button" class="copy-btn" data-copy-bibtex="conzo-2021-uai-3-44">📦 BibTeX</button>
           </div>
-        </div>
+        </article>
 
-        <div class="pub" data-year="2022" data-first="true" data-discovery="true" data-refereed="true">
-          <div class="authors">
-            <span class="badge" style="background:#A0AEC0">2022</span> Conzo G., Moriconi M., P.G.Marotta 
-            <span class="first-author-badge">★ <span class="lang-it">1° Autore</span><span class="lang-en">1st Author</span></span>
-            <span class="note">⭐ <span class="lang-it">SCOPERTA</span><span class="lang-en">DISCOVERY</span></span>
-          </div>
-          <div class="title"><a target="_blank" href="https://ui.adsabs.harvard.edu/abs/2022OEJV..229....1C">New Semiregular Variable Star Near The Wizard Nebula - Evolution of MACOMP_V1</a></div>
-          <div class="journal">OEJV, 229, 1-8</div>
-          <div class="doi">ADS: 2022OEJV..229....1C</div>
+        <article class="pub" id="pub-conzo-2020-uai-4-19" data-publication-id="conzo-2020-uai-4-19" data-year="2020" data-first="true" data-discovery="true" data-refereed="false" data-role="author" data-category="open-journals">
+          <p class="authors"><span class="badge">2020</span> <span class="first-author-badge">★ <span class="lang-it">1° Autore</span><span class="lang-en">1st Author</span></span> <span class="note">⭐ <span class="lang-it">SCOPERTA</span><span class="lang-en">DISCOVERY</span></span> Conzo G. et al.</p>
+          <h4 class="title"><a href="https://ui.adsabs.harvard.edu/abs/2020AsUAI...4...19C" target="_blank" rel="noopener noreferrer">Un nuovo sistema binario di tipo Algol in Auriga: GUNVAG2 (VSX 1542879)</a></h4>
+          <p class="journal">Astronomia. La rivista dell’Unione Astrofili Italiani, N. 4, 19-24</p>
+          <p class="doi">ADS: <a href="https://ui.adsabs.harvard.edu/abs/2020AsUAI...4...19C" target="_blank" rel="noopener noreferrer">2020AsUAI...4...19C</a></p>
           <div class="pub-actions">
-            <button class="copy-btn" onclick="copyCitation(this, 'Conzo et al., 2022, OEJV, 229, 1-8')"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
-            <button class="copy-btn" onclick="copyBibtexDynamic(this)">📦 BibTeX</button>
+            <button type="button" class="copy-btn" data-copy-citation="conzo-2020-uai-4-19"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
+            <button type="button" class="copy-btn" data-copy-bibtex="conzo-2020-uai-4-19">📦 BibTeX</button>
           </div>
-        </div>
+        </article>
 
-        <div class="pub" data-year="2021" data-first="true" data-discovery="true" data-refereed="false">
-          <div class="authors">
-            <span class="badge" style="background:#A0AEC0">2021</span> Conzo G., Moriconi M., Spaziani G. 
-            <span class="first-author-badge">★ <span class="lang-it">1° Autore</span><span class="lang-en">1st Author</span></span>
-            <span class="note">⭐ <span class="lang-it">SCOPERTA</span><span class="lang-en">DISCOVERY</span></span>
-          </div>
-          <div class="title"><a target="_blank" href="https://ui.adsabs.harvard.edu/abs/2021AsUAI...3...44C">New seven short-period variable stars in Cassiopea</a></div>
-          <div class="journal">Astronomia UAI, N. 3, p. 44 - 51</div>
-          <div class="doi">ADS: 2021AsUAI...3...44C</div>
+        <article class="pub" id="pub-conzo-2020-uai-3-19" data-publication-id="conzo-2020-uai-3-19" data-year="2020" data-first="true" data-discovery="true" data-refereed="false" data-role="author" data-category="open-journals">
+          <p class="authors"><span class="badge">2020</span> <span class="first-author-badge">★ <span class="lang-it">1° Autore</span><span class="lang-en">1st Author</span></span> <span class="note">⭐ <span class="lang-it">SCOPERTA</span><span class="lang-en">DISCOVERY</span></span> Conzo G. et al.</p>
+          <h4 class="title"><a href="https://ui.adsabs.harvard.edu/abs/2020AsUAI...3...19C" target="_blank" rel="noopener noreferrer">Nuovo sistema binario di stelle ellissoidali in Auriga: GUNVAG1 (VSX 1500078)</a></h4>
+          <p class="journal">Astronomia. La rivista dell’Unione Astrofili Italiani, N. 3, 19-25</p>
+          <p class="doi">ADS: <a href="https://ui.adsabs.harvard.edu/abs/2020AsUAI...3...19C" target="_blank" rel="noopener noreferrer">2020AsUAI...3...19C</a></p>
           <div class="pub-actions">
-            <button class="copy-btn" onclick="copyCitation(this, 'Conzo et al., 2021, Astronomia UAI, 3, 44')"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
-            <button class="copy-btn" onclick="copyBibtexDynamic(this)">📦 BibTeX</button>
+            <button type="button" class="copy-btn" data-copy-citation="conzo-2020-uai-3-19"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
+            <button type="button" class="copy-btn" data-copy-bibtex="conzo-2020-uai-3-19">📦 BibTeX</button>
           </div>
-        </div>
+        </article>
+      </section>
 
-        <div class="pub" data-year="2020" data-first="true" data-discovery="true" data-refereed="false">
-          <div class="authors">
-            <span class="badge" style="background:#A0AEC0">2020</span> Conzo G. et al. 
-            <span class="first-author-badge">★ <span class="lang-it">1° Autore</span><span class="lang-en">1st Author</span></span>
-            <span class="note">⭐ <span class="lang-it">SCOPERTA</span><span class="lang-en">DISCOVERY</span></span>
-          </div>
-          <div class="title"><a target="_blank" href="https://ui.adsabs.harvard.edu/abs/2020AsUAI...4...19C">Un nuovo sistema binario di tipo Algol in Auriga: GUNVAG2 (VSX 1542879)</a></div>
-          <div class="journal">Astronomia UAI, N. 4, p. 19 - 24</div>
-          <div class="doi">ADS: 2020AsUAI...4...19C</div>
+      <section class="pub-category-container" data-publication-category="acknowledgments" aria-labelledby="pub-category-acknowledgments">
+        <h3 class="subsection-title" id="pub-category-acknowledgments">🤝 <span class="lang-it">Contributi riconosciuti negli Acknowledgments</span><span class="lang-en">Contributions recognized in the Acknowledgments</span></h3>
+        <p class="category-note"><span class="lang-it">Contributi riconosciuti negli Acknowledgments: mostrati separatamente e non inclusi nei conteggi delle pubblicazioni o della timeline.</span><span class="lang-en">Contributions recognized in the Acknowledgments: shown separately and excluded from publication counts and the timeline.</span></p>
+        <article class="pub" id="pub-mesarc-2024-coska-54-219-acknowledgment" data-publication-id="mesarc-2024-coska-54-219-acknowledgment" data-year="2024" data-first="false" data-discovery="false" data-refereed="true" data-role="acknowledgment" data-category="acknowledgments">
+          <p class="authors"><span class="badge">2024</span> <span class="note note-neutral">Acknowledgments</span> Mesarč M., Hambálek Ľ. (Conzo G. in Acknowledgments)</p>
+          <h4 class="title"><a href="https://ui.adsabs.harvard.edu/abs/2024CoSka..54b.219M" target="_blank" rel="noopener noreferrer">Validation of selected TESS exoplanetary candidates</a></h4>
+          <p class="journal">Contributions of the Astronomical Observatory Skalnaté Pleso, 54(2), 219-227 <span class="note note-neutral"><span class="lang-it">Contributo riconosciuto negli Acknowledgments; non conteggiato tra le pubblicazioni.</span><span class="lang-en">Contribution recognized in the Acknowledgments; not counted as a publication.</span></span></p>
+          <p class="doi">DOI: <a href="https://doi.org/10.31577/caosp.2024.54.2.219" target="_blank" rel="noopener noreferrer">10.31577/caosp.2024.54.2.219</a> | ADS: <a href="https://ui.adsabs.harvard.edu/abs/2024CoSka..54b.219M" target="_blank" rel="noopener noreferrer">2024CoSka..54b.219M</a></p>
           <div class="pub-actions">
-            <button class="copy-btn" onclick="copyCitation(this, 'Conzo et al., 2020, Astronomia UAI, 4, 19')"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
-            <button class="copy-btn" onclick="copyBibtexDynamic(this)">📦 BibTeX</button>
+            <button type="button" class="copy-btn" data-copy-citation="mesarc-2024-coska-54-219-acknowledgment"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
+            <button type="button" class="copy-btn" data-copy-bibtex="mesarc-2024-coska-54-219-acknowledgment">📦 BibTeX</button>
           </div>
-        </div>
+        </article>
 
-        <div class="pub" data-year="2020" data-first="true" data-discovery="true" data-refereed="false">
-          <div class="authors">
-            <span class="badge" style="background:#A0AEC0">2020</span> Conzo G. et al. 
-            <span class="first-author-badge">★ <span class="lang-it">1° Autore</span><span class="lang-en">1st Author</span></span>
-            <span class="note">⭐ <span class="lang-it">SCOPERTA</span><span class="lang-en">DISCOVERY</span></span>
-          </div>
-          <div class="title"><a target="_blank" href="https://ui.adsabs.harvard.edu/abs/2020AsUAI...3...19C">Nuovo sistema binario di stelle ellissoidali in Auriga: GUNVAG1 (VSX 1500078)</a></div>
-          <div class="journal">Astronomia UAI, N. 3, p. 19 - 25</div>
-          <div class="doi">ADS: 2020AsUAI...3...19C</div>
+        <article class="pub" id="pub-obrien-2024-aj-167-238-acknowledgment" data-publication-id="obrien-2024-aj-167-238-acknowledgment" data-year="2024" data-first="false" data-discovery="false" data-refereed="true" data-role="acknowledgment" data-category="acknowledgments">
+          <p class="authors"><span class="badge">2024</span> <span class="note note-neutral">Acknowledgments</span> O’Brien S. M. et al. (Conzo G. in Acknowledgments)</p>
+          <h4 class="title"><a href="https://ui.adsabs.harvard.edu/abs/2024AJ....167..238O" target="_blank" rel="noopener noreferrer">Planet Hunters NGTS: New Planet Candidates from a Citizen Science Search of the Next Generation Transit Survey Public Data</a></h4>
+          <p class="journal">The Astronomical Journal, 167(5), 238 <span class="note note-neutral"><span class="lang-it">Contributo osservativo riconosciuto negli Acknowledgments; non conteggiato tra le pubblicazioni.</span><span class="lang-en">Observational contribution recognized in the Acknowledgments; not counted as a publication.</span></span></p>
+          <p class="doi">DOI: <a href="https://doi.org/10.3847/1538-3881/ad32c8" target="_blank" rel="noopener noreferrer">10.3847/1538-3881/ad32c8</a> | arXiv: <a href="https://arxiv.org/abs/2404.15395" target="_blank" rel="noopener noreferrer">2404.15395</a> | ADS: <a href="https://ui.adsabs.harvard.edu/abs/2024AJ....167..238O" target="_blank" rel="noopener noreferrer">2024AJ....167..238O</a></p>
           <div class="pub-actions">
-            <button class="copy-btn" onclick="copyCitation(this, 'Conzo et al., 2020, Astronomia UAI, 3, 19')"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
-            <button class="copy-btn" onclick="copyBibtexDynamic(this)">📦 BibTeX</button>
+            <button type="button" class="copy-btn" data-copy-citation="obrien-2024-aj-167-238-acknowledgment"><span class="lang-it">📋 Citazione</span><span class="lang-en">📋 Citation</span></button>
+            <button type="button" class="copy-btn" data-copy-bibtex="obrien-2024-aj-167-238-acknowledgment">📦 BibTeX</button>
           </div>
-        </div>
-      </div>
+        </article>
+      </section>
 
-    </div>
+      <p class="pub-no-results" id="pub-no-results" hidden aria-live="polite"><span class="lang-it">Nessuna pubblicazione corrisponde alla ricerca o al filtro selezionato.</span><span class="lang-en">No publications match the selected search or filter.</span></p>
+      <script type="application/json" id="publication-citation-data">
+{
+  "velardo-2026-tic-9066956-b": {
+    "citation": "Velardo & Conzo, 2026, arXiv:2612.10001",
+    "bibtex": "@misc{2026arXiv261210001V,
+  author = {Velardo, Federico and Conzo, Giuseppe},
+  title = {Independent Detection and Gaia DR4 Statistical Validation of TIC 9066956 b (TIC 9066956.01): An Ultra-Short-Period Sub-Neptune in the Hot Neptunian Desert Orbiting an Isolated M3.5V Dwarf},
+  year = {2026},
+  eprint = {2612.10001},
+  archivePrefix = {arXiv},
+  primaryClass = {astro-ph.EP},
+  note = {Data DOI: 10.5281/zenodo.24902147},
+  url = {https://arxiv.org/abs/2612.10001}
+}"
+  },
+  "heidari-2026-sophie-tess": {
+    "citation": "Heidari et al., 2026, arXiv:2610.08584, accepted in A&A",
+    "bibtex": "@misc{2026arXiv261008584H,
+  author = {Heidari, N. and others},
+  title = {SOPHIE and TESS characterization of fourteen TESS Objects of Interest: nine planetary systems and five low-mass stellar companions},
+  year = {2026},
+  eprint = {2610.08584},
+  archivePrefix = {arXiv},
+  note = {Accepted in Astronomy \& Astrophysics; Giuseppe Conzo is a co-author},
+  url = {https://arxiv.org/abs/2610.08584}
+}"
+  },
+  "sha-2026-aj-172-183": {
+    "citation": "Sha et al., 2026, AJ, 172, 183",
+    "bibtex": "@ARTICLE{2026AJ....172..183S,
+       author = {{Sha}, Lizhou and {Vanderburg}, Andrew M. and {Huang}, Chelsea X. and {Christian}, Samuel and {Burdge}, Kevin and {Saunders}, Nicholas and {Barkaoui}, Khalid and {Belinski}, Alexander and {Bergeron}, Serge and {de Beurs}, Zo{\\"e} L. and {Bieryla}, Allyson and {Collins}, Karen A. and {Conzo}, Giuseppe and {Fern{\'a}ndez-Rodr{\'\i}guez}, Gareb and {Fukui}, Akihiko and {Gandolfi}, Davide and {Guillot}, Tristan and {Hartman}, Joel D. and {Ikuta}, Kai and {Latham}, David W. and {de Leon}, Jerome P. and {Massey}, Bob and {Murawski}, Gabriel and {Murgas}, Felipe and {Narita}, Norio and {Odeh}, Mohammad and {Palle}, Enric and {Parviainen}, Hannu and {Ross}, Gabrielle and {Schwarz}, Richard P. and {Srdoc}, Gregor and {Stockdale}, Chris and {Quinn}, Samuel N. and {Waite}, Ian A. and {Wilkin}, Francis P. and {Zhou}, George},
+        title = \"{The Occurrence Rate of Nearby Planetary Companions to Hot Jupiters}\",
+      journal = {The Astronomical Journal},
+     keywords = {Hot Jupiters, Exoplanet systems, Transit photometry, Exoplanet migration, 753, 484, 1709, 2205, Earth and Planetary Astrophysics},
+         year = 2026,
+        month = sep,
+       volume = {172},
+       number = {3},
+          eid = {183},
+        pages = {183},
+          doi = {10.3847/1538-3881/ae8bb0},
+archivePrefix = {arXiv},
+       eprint = {2601.13302},
+ primaryClass = {astro-ph.EP},
+       adsurl = {https://ui.adsabs.harvard.edu/abs/2026AJ....172..183S},
+      adsnote = {Provided by the SAO/NASA Astrophysics Data System}
+}"
+  },
+  "kokori-2026-exoclock-iv": {
+    "citation": "Kokori et al., 2026, ApJS, 283, 5",
+    "bibtex": "@ARTICLE{2026ApJS..283....5K,
+       author = {{Kokori}, A. and {Tsiaras}, A. and {Pantelidou}, G. and {Jones}, A. and {Siakas}, A. and {Edwards}, B. and {Tinetti}, G. and {W{\\"u}nsche}, A. and {Jongen}, Y. and {Libotte}, F. and {Correa}, M. and {Mugnai}, L.~V. and {Bocchieri}, A. and {Capildeo}, A.~R. and {Poultourtzidis}, E. and {Sidiropoulos}, C. and {Bewersdorff}, L. and {Lekkas}, G. and {Grivas}, G. and {Buckland}, R.~A. and {Futcher}, S.~R.-L. and {Matassa}, P. and {Vignes}, J.-P. and {Kovacs}, A.~O. and {Raetz}, M. and {Martin}, B.~E. and {Popowicz}, A. and {Gakis}, D. and {Batsela}, P. and {Michalaki}, V. and {Nastasi}, A. and {Pereira}, C. and {Iliadou}, A. and {Walter}, F. and {Paschalis}, N.~I. and {Vats}, K. and {A-thano}, N. and {Abraham}, R. and {Agnihotri}, V.~K. and {{\'A}lava-Amat}, M. {\'A}. and {Albanesi}, R. and {Alderweireldt}, T. and {Alonso-Santiago}, J. and {Amat}, D.~Q. and {Andrade}, L. and {Anzallo}, V. and {Aragones}, J. and {Arce-Mansego}, E. and {Arnot}, D. and {Artola}, R.~A. and {Aumasson}, C. and {Bachschmidt}, M. and {Barber{\'a}-C{\'o}rdoba}, R. and {Barrois}, J.-F. and {Barroy}, P.~R. and {Bastoni}, M. and {B{\'e}jar}, V. and {Belinski}, A.~A. and {Ben Lassoued}, A. and {Bendjoya}, P. and {Benei}, B. and {Bennett}, D. and {Bernacki}, K. and {Bernard}, G.~O. and {Betti}, L. and {Biesse}, G. and {Billiani}, M. and {Bosch-Cabot}, P. and {Boucher}, V. and {Boufleur}, R.~C. and {Boulakos}, D. and {Brandebourg}, P.~J.-M. and {Brincat}, S.~M. and {Bros}, X. and {Brosio}, A. and {Brouillard}, S. and {Bruzzone}, A.-M. and {Cabona}, L. and {Calamai}, C. and {Calapai}, G. and {Calatayud-Borr{\`a}s}, Y. and {Cal{\'o}}, M. and {Campos}, F. and {Carbognani}, A. and {Carretero}, F. and {Casas}, R. and {Castanheira}, M.~L. and {Catanzaro}, G. and {Cavaglioni}, L. and {Chang}, C.-M. and {Chella}, M. and {Chen}, W.-H. and {Chiu}, P.-J. and {Ciantini}, R. and {Coliac}, J.-F. and {Collins}, J. and {Conti}, F. and {Conzo}, G. and {Cooney}, Jr., W.~R. and {Correa}, L.~N. and {Cosentino}, S.~P. and {Crouzet}, N. and {Crow}, M.~V. and {da-Silva}, B.~V.-H.-V. and {Damonte}, A. and {Daniel}, D. and {Dawes}, S. and {de Almeida}, L. and {De Backer}, P. and {de Melo}, A. and {Deldem}, M. and {Deligeorgopoulos}, D. and {Delisle}, Y. and {Denjean}, F. and {Dias}, F. and {Diaz Lopez}, S. and {Dittadi}, T. and {Dodd}, N. and {Doman}, S. and {Dom{\`e}nech-Rams}, G. and {Dooley}, T.~G. and {Drapkin-Junyent}, S. and {Dubois}, F. and {Dustor}, A. and {Dymock}, R. and {Eenm{\\"a}e}, T. and {Emilio}, M. and {Esparza-Borges}, E. and {Estevez}, J. and {Falco}, C. and {Farf{\'a}n}, R.~G. and {Farissier}, P. and {Farrall}, G. and {Fernandez Rodriguez}, G. and {Ferretti}, A. and {Ferrini}, G. and {Fini}, L. and {Fio{\l}ka}, J. and {Fleerackers}, G. and {Flores-Mart{\'\i}n}, J. and {Follero}, G. and {Foschino}, S. and {Fossi}, L. and {Fowler}, M. and {Frasca}, A. and {Frigeni}, E. and {Fukuda}, I. and {Fukui}, A. and {Furlato}, G. and {Gabellini}, D. and {Gainey}, T. and {Gajdo{\v{s}}}, P. and {Gal{\'a}n-Di{\'e}guez}, D. and {Gamache}, P. and {Garc{\'\i}a Navarro}, E. and {Garcia}, N.~A. and {Garc{\'\i}a-S{\'a}nchez}, A. and {Garmash}, A. and {Gesser}, T. and {Ginard}, A. and {Gkolias}, I. and {Gomez}, E. and {Gon{\c{c}}alves}, G.~F. and {Gonz{\'a}lez-Edo}, J. and {Gonz{\'a}lez-Rodr{\'\i}guez}, J. and {Gruntz}, G. and {Guillet}, B. and {Guillot}, T. and {G{\\"u}nther}, M.~N. and {Hautecler}, H. and {Hayashi}, Y. and {Herrero}, E. and {Hills}, K. and {Hodkinson}, H.~S. and {Holtkamp}, G. and {Hunt}, G.~R. and {Iannascoli}, N. and {Iozzi}, M. and {Irzyk}, M. and {Isogai}, K. and {Johnson}, K. and {J{\'o}{\'z}wik-Wabik}, P. and {Kaeouach}, A.~E. and {Kartal}, S. and {Kiiskinen}, H. and {Kivila}, {\\"U}. and {Kolb}, U. and {Korth}, J. and {Kustrin}, D. and {Lai}, S.-P. and {Lasota}, S. and {Le Rhun}, F. and {Lee}, Y.~H. and {Lefoulon}, D. and {Legrele}, F. and {Leipold}, H. and {Liberti}, A. and {Lien}, T. and {Lin}, Y.-H. and {Linsalata}, F.},
+        title = \"{ExoClock Project. IV. A Homogeneous Catalog of 620 Updated Exoplanet Ephemerides}\",
+      journal = {The Astrophysical Journal Supplement Series},
+     keywords = {Exoplanet catalogs, Amateur astronomers, Open source software, Transit photometry, 488, 34, 1866, 1709, Earth and Planetary Astrophysics, Instrumentation and Methods for Astrophysics},
+         year = 2026,
+        month = mar,
+       volume = {283},
+       number = {1},
+          eid = {5},
+        pages = {5},
+          doi = {10.3847/1538-4365/ae3238},
+archivePrefix = {arXiv},
+       eprint = {2511.14407},
+ primaryClass = {astro-ph.EP},
+       adsurl = {https://ui.adsabs.harvard.edu/abs/2026ApJS..283....5K},
+      adsnote = {Provided by the SAO/NASA Astrophysics Data System}
+}"
+  },
+  "fairnington-2025-mnras-540-1144": {
+    "citation": "Fairnington et al., 2025, MNRAS, 540, 1144",
+    "bibtex": "@ARTICLE{2025MNRAS.540.1144F,
+       author = {{Fairnington}, Tyler R. and {Dong}, Jiayin and {Huang}, Chelsea X. and {Nabbie}, Emma and {Zhou}, George and {Wright}, Duncan and {Collins}, Karen A. and {Jenkins}, Jon M. and {Latham}, David W. and {Ricker}, George and {Quinn}, Samuel N. and {Seager}, Sara and {Shporer}, Avi and {Vanderspek}, Roland and {Winn}, Joshua N. and {Ajizian}, Calvin and {Fukui}, Akihiko and {Baker}, David and {Conzo}, Giuseppe and {Fisher}, Robert Scott and {For{\'e}s-Toribio}, Raquel and {Gan}, Tianjun and {Garmash}, Alexey and {Ikuta}, Kai and {Lark}, Adam and {de Leon}, Jerome P. and {Linnenkohl}, Katherine and {Mann}, Christopher R. and {Mitchem}, Owen and {Mori}, Mayuko and {Mu{\~n}oz}, Jose A. and {Narita}, Norio and {Popowicz}, Adam and {Radford}, Don and {Randolph}, Justus and {Rodriguez Frustaglia}, Fabian and {Schwarz}, Richard P. and {Stockdale}, Chris and {Wang}, Jiaqi and {Watanabe}, Noriharu and {Wilkin}, Francis P. and {Zieli{\'n}ski}, Krzysztof Sz and {Esparza-Borges}, Emma and {Murgas}, Felipe and {Pall{\'e}}, Enric and {Hannu}, Parviainen and {Yal{\c{c}}{\i}nkaya}, Sel{\c{c}}uk and {Ba{\textcommabelow s}t{\\"u}rk}, Ozg{\\"u}r},
+        title = \"{The eccentricity distribution of warm sub-Saturns in TESS}\",
+      journal = {Monthly Notices of the Royal Astronomical Society},
+     keywords = {exoplanets, planets and satellites: detection, planets and satellites: fundamental parameters, Earth and Planetary Astrophysics},
+         year = 2025,
+        month = jun,
+       volume = {540},
+       number = {1},
+        pages = {1144-1162},
+          doi = {10.1093/mnras/staf759},
+archivePrefix = {arXiv},
+       eprint = {2505.04106},
+ primaryClass = {astro-ph.EP},
+       adsurl = {https://ui.adsabs.harvard.edu/abs/2025MNRAS.540.1144F},
+      adsnote = {Provided by the SAO/NASA Astrophysics Data System}
+}"
+  },
+  "kokori-2023-exoclock-iii": {
+    "citation": "Kokori et al., 2023, ApJS, 265, 4",
+    "bibtex": "@ARTICLE{2023ApJS..265....4K,
+       author = {{Kokori}, A. and {Tsiaras}, A. and {Edwards}, B. and {Jones}, A. and {Pantelidou}, G. and {Tinetti}, G. and {Bewersdorff}, L. and {Iliadou}, A. and {Jongen}, Y. and {Lekkas}, G. and {Nastasi}, A. and {Poultourtzidis}, E. and {Sidiropoulos}, C. and {Walter}, F. and {W{\\"u}nsche}, A. and {Abraham}, R. and {Agnihotri}, V.~K. and {Albanesi}, R. and {Arce-Mansego}, E. and {Arnot}, D. and {Audejean}, M. and {Aumasson}, C. and {Bachschmidt}, M. and {Baj}, G. and {Barroy}, P.~R. and {Belinski}, A.~A. and {Bennett}, D. and {Benni}, P. and {Bernacki}, K. and {Betti}, L. and {Biagini}, A. and {Bosch}, P. and {Brandebourg}, P. and {Br{\'a}t}, L. and {Bretton}, M. and {Brincat}, S.~M. and {Brouillard}, S. and {Bruzas}, A. and {Bruzzone}, A. and {Buckland}, R.~A. and {Cal{\'o}}, M. and {Campos}, F. and {Carre{\~n}o}, A. and {Carrion Rodrigo}, J.~A. and {Casali}, R. and {Casalnuovo}, G. and {Cataneo}, M. and {Chang}, C.-M. and {Changeat}, L. and {Chowdhury}, V. and {Ciantini}, R. and {Cilluffo}, M. and {Coliac}, J.-F. and {Conzo}, G. and {Correa}, M. and {Coulon}, G. and {Crouzet}, N. and {Crow}, M.~V. and {Curtis}, I.~A. and {Daniel}, D. and {Dauchet}, B. and {Dawes}, S. and {Deldem}, M. and {Deligeorgopoulos}, D. and {Dransfield}, G. and {Dymock}, R. and {Eenm{\\"a}e}, T. and {Esseiva}, N. and {Evans}, P. and {Falco}, C. and {Farf{\'a}n}, R.~G. and {Fern{\'a}ndez-Laj{\'u}s}, E. and {Ferratfiat}, S. and {Ferreira}, S.~L. and {Ferretti}, A. and {Fio{\l}ka}, J. and {Fowler}, M. and {Futcher}, S.~R. and {Gabellini}, D. and {Gainey}, T. and {Gaitan}, J. and {Gajdo{\v{s}}}, P. and {Garc{\'\i}a-S{\'a}nchez}, A. and {Garlitz}, J. and {Gillier}, C. and {Gison}, C. and {Gonzales}, J. and {Gorshanov}, D. and {Grau Horta}, F. and {Grivas}, G. and {Guerra}, P. and {Guillot}, T. and {Haswell}, C.~A. and {Haymes}, T. and {Hentunen}, V.-P. and {Hills}, K. and {Hose}, K. and {Humbert}, T. and {Hurter}, F. and {Hynek}, T. and {Irzyk}, M. and {Jacobsen}, J. and {Jannetta}, A.~L. and {Johnson}, K. and {J{\'o}{\'z}wik-Wabik}, P. and {Kaeouach}, A.~E. and {Kang}, W. and {Kiiskinen}, H. and {Kim}, T. and {Kivila}, {\\"U}. and {Koch}, B. and {Kolb}, U. and {Ku{\v{c}}{\'a}kov{\'a}}, H. and {Lai}, S.-P. and {Laloum}, D. and {Lasota}, S. and {Lewis}, L.~A. and {Liakos}, G.-I. and {Libotte}, F. and {Lomoz}, F. and {Lopresti}, C. and {Majewski}, R. and {Malcher}, A. and {Mallonn}, M. and {Mannucci}, M. and {Marchini}, A. and {Mari}, J.-M. and {Marino}, A. and {Marino}, G. and {Mario}, J.-C. and {Marquette}, J.-B. and {Mart{\'\i}nez-Bravo}, F.~A. and {Ma{\v{s}}ek}, M. and {Matassa}, P. and {Michel}, P. and {Michelet}, J. and {Miller}, M. and {Miny}, E. and {Molina}, D. and {Mollier}, T. and {Monteleone}, B. and {Montigiani}, N. and {Morales-Aimar}, M. and {Mortari}, F. and {Morvan}, M. and {Mugnai}, L.~V. and {Murawski}, G. and {Naponiello}, L. and {Naudin}, J.-L. and {Naves}, R. and {N{\'e}el}, D. and {Neito}, R. and {Neveu}, S. and {Noschese}, A. and {{\\"O}{\u{g}}men}, Y. and {Ohshima}, O. and {Orbanic}, Z. and {Pace}, E.~P. and {Pantacchini}, C. and {Paschalis}, N.~I. and {Pereira}, C. and {Peretto}, I. and {Perroud}, V. and {Phillips}, M. and {Pintr}, P. and {Pioppa}, J.-B. and {Plazas}, J. and {Poelarends}, A.~J. and {Popowicz}, A. and {Purcell}, J. and {Quinn}, N. and {Raetz}, M. and {Rees}, D. and {Regembal}, F. and {Rocchetto}, M. and {Rocci}, P.-F. and {Rockenbauer}, M. and {Roth}, R. and {Rousselot}, L. and {Rubia}, X. and {Ruocco}, N. and {Russo}, E. and {Salisbury}, M. and {Salvaggio}, F. and {Santos}, A. and {Savage}, J. and {Scaggiante}, F. and {Sedita}, D. and {Shadick}, S. and {Silva}, A.~F. and {Sioulas}, N. and {{\v{S}}koln{\'\i}k}, V. and {Smith}, M. and {Smolka}, M. and {Solmaz}, A. and {Stanbury}, N. and {Stouraitis}, D. and {Tan}, T.-G. and {Theusner}, M. and {Thurston}, G.},
+        title = \"{ExoClock Project. III. 450 New Exoplanet Ephemerides from Ground and Space Observations}\",
+      journal = {The Astrophysical Journal Supplement Series},
+     keywords = {Ephemerides, Transits, Amateur astronomers, Photometry, Open source software, 464, 1711, 34, 1234, 1866, Astrophysics - Earth and Planetary Astrophysics, Astrophysics - Instrumentation and Methods for Astrophysics, Astrophysics - Solar and Stellar Astrophysics},
+         year = 2023,
+        month = mar,
+       volume = {265},
+       number = {1},
+          eid = {4},
+        pages = {4},
+          doi = {10.3847/1538-4365/ac9da4},
+archivePrefix = {arXiv},
+       eprint = {2209.09673},
+ primaryClass = {astro-ph.EP},
+       adsurl = {https://ui.adsabs.harvard.edu/abs/2023ApJS..265....4K},
+      adsnote = {Provided by the SAO/NASA Astrophysics Data System}
+}"
+  },
+  "conzo-2025-rnaas-9-139": {
+    "citation": "Conzo et al., 2025, RNAAS, 9, 139",
+    "bibtex": "@ARTICLE{2025RNAAS...9..139C,
+       author = {{Conzo}, Giuseppe and {Campos}, Fran and {Conti}, Francesco and {Sharp}, Ian},
+        title = \"{Characterization of the Visual Binary TOI-6883AB and its Dynamical Implications for the Planetary Companion TOI-6883Ab}\",
+      journal = {Research Notes of the American Astronomical Society},
+     keywords = {Visual binary stars, Binary stars, Exoplanet detection methods, Timing variation methods, Transit photometry, Astrometry, Proper motions, 1777, 154, 489, 1703, 1709, 80, 1295, Earth and Planetary Astrophysics, Solar and Stellar Astrophysics},
+         year = 2025,
+        month = jun,
+       volume = {9},
+       number = {6},
+          eid = {139},
+        pages = {139},
+          doi = {10.3847/2515-5172/ade25d},
+archivePrefix = {arXiv},
+       eprint = {2506.08798},
+ primaryClass = {astro-ph.EP},
+       adsurl = {https://ui.adsabs.harvard.edu/abs/2025RNAAS...9..139C},
+      adsnote = {Provided by the SAO/NASA Astrophysics Data System}
+}"
+  },
+  "conzo-2024-rnaas-8-53": {
+    "citation": "Conzo & Moriconi, 2024, RNAAS, 8, 53",
+    "bibtex": "@ARTICLE{2024RNAAS...8...53C,
+       author = {{Conzo}, G. and {Moriconi}, M.},
+        title = \"{TOI-6883.01: A Single-transit Planet Candidate Detected from TESS}\",
+      journal = {Research Notes of the American Astronomical Society},
+     keywords = {Exoplanets, Transit photometry, Light curves, Exoplanet astronomy, 498, 1709, 918, 486},
+         year = 2024,
+        month = feb,
+       volume = {8},
+       number = {2},
+          eid = {53},
+        pages = {53},
+          doi = {10.3847/2515-5172/ad2c85},
+       adsurl = {https://ui.adsabs.harvard.edu/abs/2024RNAAS...8...53C},
+      adsnote = {Provided by the SAO/NASA Astrophysics Data System}
+}"
+  },
+  "conzo-2022-rnaas-6-275": {
+    "citation": "Conzo et al., 2022, RNAAS, 6, 275",
+    "bibtex": "@ARTICLE{2022RNAAS...6..275C,
+       author = {{Conzo}, Giuseppe and {Moriconi}, Mara and {Peretto}, Ivo},
+        title = \"{HD 345723: RS Canum Venaticorum Variable Star Detected with TESS Data}\",
+      journal = {Research Notes of the American Astronomical Society},
+     keywords = {Red giant stars, RS Canum Venaticorum variable stars, Magnetic stars, Magnetic variable stars, 1372, 1416, 995, 996},
+         year = 2022,
+        month = dec,
+       volume = {6},
+       number = {12},
+          eid = {275},
+        pages = {275},
+          doi = {10.3847/2515-5172/acad04},
+       adsurl = {https://ui.adsabs.harvard.edu/abs/2022RNAAS...6..275C},
+      adsnote = {Provided by the SAO/NASA Astrophysics Data System}
+}"
+  },
+  "bianciardi-2023-tnsan-213-1": {
+    "citation": "Bianciardi et al., 2023, TNSAN, 213, 1",
+    "bibtex": "@ARTICLE{2023TNSAN.213....1B,
+       author = {{Bianciardi}, G. and {Ciccarelli}, A.~M. and {Conzo}, G. and {D'Angelo}, M. and {Ghia}, S. and {Moriconi}, M. and {Orbani{\'c}}, Z. and {Ruocco}, N. and {Sharp}, I. and {Uhl{\'a}r}, M. and {Walter}, F.},
+        title = \"{Multiband Photometry Evolution in the First Weeks of SN 2023ixf, a possible II-L Subtype Supernova}\",
+      journal = {Transient Name Server AstroNote},
+     keywords = {Photometry, Supernova, Galaxy, Techniques, Methods, 2023ixf, SN2023ixf, SN 2023ixf, Astrophysics - Solar and Stellar Astrophysics, Astrophysics - High Energy Astrophysical Phenomena},
+         year = 2023,
+        month = jul,
+       volume = {213},
+        pages = {1},
+          doi = {10.48550/arXiv.2307.05612},
+archivePrefix = {arXiv},
+       eprint = {2307.05612},
+ primaryClass = {astro-ph.SR},
+       adsurl = {https://ui.adsabs.harvard.edu/abs/2023TNSAN.213....1B},
+      adsnote = {Provided by the SAO/NASA Astrophysics Data System}
+}"
+  },
+  "conzo-2023-oevj-235-1": {
+    "citation": "Conzo et al., 2023, OEJV, 235, 1-9",
+    "bibtex": "@ARTICLE{2023OEJV..235....1C,
+       author = {{Conzo}, G. and {Moriconi}, M. and {Peretto}, I.},
+        title = \"{Candidate triple-star system with ellipsoidal components detected in Vulpecula through TESS photometry}\",
+      journal = {Open European Journal on Variable Stars},
+     keywords = {Astrophysics - Solar and Stellar Astrophysics},
+         year = 2023,
+        month = feb,
+       volume = {235},
+        pages = {1-9},
+          doi = {10.5817/OEJV2023-0235},
+archivePrefix = {arXiv},
+       eprint = {2302.05778},
+ primaryClass = {astro-ph.SR},
+       adsurl = {https://ui.adsabs.harvard.edu/abs/2023OEJV..235....1C},
+      adsnote = {Provided by the SAO/NASA Astrophysics Data System}
+}"
+  },
+  "conzo-2022-oevj-229-1": {
+    "citation": "Conzo et al., 2022, OEJV, 229, 1-8",
+    "bibtex": "@ARTICLE{2022OEJV..229....1C,
+       author = {{Conzo}, G. and {Moriconi}, M. and {Marotta}, P.~G.},
+        title = \"{New Semiregular Variable Star Near The Wizard Nebula - Evolution of the Red Giant MACOMP\_V1}\",
+      journal = {Open European Journal on Variable Stars},
+     keywords = {variable stars, semiregular variables, red giant, photometry, data analysis, Astrophysics - Solar and Stellar Astrophysics, Astrophysics - Astrophysics of Galaxies},
+         year = 2022,
+        month = may,
+       volume = {229},
+        pages = {1-8},
+          doi = {10.5817/OEJV2022-0229},
+archivePrefix = {arXiv},
+       eprint = {2206.04926},
+ primaryClass = {astro-ph.SR},
+       adsurl = {https://ui.adsabs.harvard.edu/abs/2022OEJV..229....1C},
+      adsnote = {Provided by the SAO/NASA Astrophysics Data System}
+}"
+  },
+  "conzo-2021-uai-3-44": {
+    "citation": "Conzo et al., 2021, Astronomia UAI, 3, 44-51",
+    "bibtex": "@ARTICLE{2021AsUAI...3...44C,
+       author = {{Conzo}, G. and {Moriconi}, M. and {Spaziani}, G. and {Mazzacurati}, G. and {Zampolini}, P. and {Ruocco}, N. and {Bianciardi}, G.},
+        title = \"{New seven short-period variable stars in Cassiopea}\",
+      journal = {Astronomia. La rivista dell' Unione Astrofili Italiani},
+     keywords = {variable stars, cassiopeia, binary stars, seven stars, photometry},
+         year = 2021,
+        month = jun,
+       volume = {3},
+        pages = {44-51},
+       adsurl = {https://ui.adsabs.harvard.edu/abs/2021AsUAI...3...44C},
+      adsnote = {Provided by the SAO/NASA Astrophysics Data System}
+}"
+  },
+  "conzo-2020-uai-4-19": {
+    "citation": "Conzo et al., 2020, Astronomia UAI, 4, 19-24",
+    "bibtex": "@ARTICLE{2020AsUAI...4...19C,
+       author = {{Conzo}, G. and {Moriconi}, M. and {Mazzacurati}, G. and {Zampolini}, P. and {Ruocco}, N. and {Bianciardi}, G.},
+        title = \"{Un nuovo sistema binario di tipo Algol in Auriga: GUNVAG2 (VSX 1542879)}\",
+      journal = {Astronomia. La rivista dell' Unione Astrofili Italiani},
+         year = 2020,
+        month = apr,
+       volume = {4},
+        pages = {19-24},
+       adsurl = {https://ui.adsabs.harvard.edu/abs/2020AsUAI...4...19C},
+      adsnote = {Provided by the SAO/NASA Astrophysics Data System}
+}"
+  },
+  "conzo-2020-uai-3-19": {
+    "citation": "Conzo et al., 2020, Astronomia UAI, 3, 19-25",
+    "bibtex": "@ARTICLE{2020AsUAI...3...19C,
+       author = {{Conzo}, G. and {Marotta}, P.~G. and {Meneguolo}, S. and {Moriconi}, M. and {Spaziani}, G. and {Bianciardi}, G. and {Ruocco}, N. and {Zampolini}, P. and {Mazzacurati}, G.},
+        title = \"{Nuovo sistema binario di stelle ellissoidali in Auriga: GUNVAG1 (VSX 1500078)}\",
+      journal = {Astronomia. La rivista dell' Unione Astrofili Italiani},
+         year = 2020,
+        month = mar,
+       volume = {3},
+        pages = {19-25},
+       adsurl = {https://ui.adsabs.harvard.edu/abs/2020AsUAI...3...19C},
+      adsnote = {Provided by the SAO/NASA Astrophysics Data System}
+}"
+  },
+  "obrien-2024-aj-167-238-acknowledgment": {
+    "citation": "O’Brien et al., 2024, AJ, 167, 238",
+    "bibtex": "@ARTICLE{2024AJ....167..238O,
+  author = {{O'Brien}, Sean M. and others},
+  title = {Planet Hunters NGTS: New Planet Candidates from a Citizen Science Search of the Next Generation Transit Survey Public Data},
+  journal = {The Astronomical Journal},
+  year = {2024},
+  volume = {167},
+  number = {5},
+  pages = {238},
+  doi = {10.3847/1538-3881/ad32c8},
+  eprint = {2404.15395},
+  archivePrefix = {arXiv},
+  adsurl = {https://ui.adsabs.harvard.edu/abs/2024AJ....167..238O},
+  note = {Giuseppe Conzo is acknowledged, not an author}
+}"
+  },
+  "mesarc-2024-coska-54-219-acknowledgment": {
+    "citation": "Mesarč & Hambálek, 2024, CoSka, 54, 219-227",
+    "bibtex": "@ARTICLE{2024CoSka..54b.219M,
+  author = {{Mesarč}, Marko and {Hambálek}, Ľubomír},
+  title = {Validation of selected TESS exoplanetary candidates},
+  journal = {Contributions of the Astronomical Observatory Skalnaté Pleso},
+  year = {2024},
+  volume = {54},
+  number = {2},
+  pages = {219-227},
+  doi = {10.31577/caosp.2024.54.2.219},
+  adsurl = {https://ui.adsabs.harvard.edu/abs/2024CoSka..54b.219M},
+  note = {Giuseppe Conzo is acknowledged, not an author}
+}"
+  }
+}
+      </script>
+      <!-- PUBLICATIONS:END -->
+    </main>
   </div>
 </div>
 
 <!-- Modal Dettagli Esopianeti Bilingue -->
-<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
-  <div class="modal" onclick="event.stopPropagation()">
-    <span class="modal-close" onclick="closeModalDirect()">&times;</span>
-    <h3 id="modal-title">Nome Esopianeta</h3>
+<div class="modal-overlay" id="modal-overlay" aria-hidden="true" onclick="closeModal(event)">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="event.stopPropagation()">
+    <button type="button" class="modal-close" aria-label="Chiudi / Close" onclick="closeModalDirect()">&times;</button>
+    <h2 id="modal-title">Nome Esopianeta</h2>
     <p id="modal-sub" style="font-size: 11px; color: var(--text-muted); margin-bottom: 12px;"></p>
     <div class="modal-grid">
       <div><strong><span class="lang-it">Stella Ospite</span><span class="lang-en">Host Star</span></strong><span id="m-star">-</span></div>
@@ -1079,8 +1341,8 @@ Autore di <span id="profile-total-pubs">16</span> articoli indicizzati su ADS/ar
     </div>
     <div style="font-size: 11px; line-height: 1.5; margin-bottom: 16px;" id="modal-desc"></div>
     <div style="display: flex; gap: 8px;">
-      <a id="modal-link-ads" target="_blank" href="#" class="ctrl-btn active" style="text-decoration:none; text-align:center; flex:1;">ADS Abstract</a>
-      <a id="modal-link-web" target="_blank" href="#" class="ctrl-btn" style="text-decoration:none; text-align:center; flex:1; background:#4A5568;">
+      <a id="modal-link-ads" target="_blank" rel="noopener noreferrer" href="#" class="ctrl-btn active" style="text-decoration:none; text-align:center; flex:1;">ADS Abstract</a>
+      <a id="modal-link-web" target="_blank" rel="noopener noreferrer" href="#" class="ctrl-btn" style="text-decoration:none; text-align:center; flex:1; background:#4A5568;">
         <span class="lang-it">Scheda Progetto</span><span class="lang-en">Project Page</span>
       </a>
     </div>
@@ -1088,23 +1350,23 @@ Autore di <span id="profile-total-pubs">16</span> articoli indicizzati su ADS/ar
 </div>
 
 <!-- Modal Database Stelle Variabili (CSV Reader Dinamico) -->
-<div class="modal-overlay" id="vsx-modal-overlay" onclick="closeVsxModal(event)">
-  <div class="modal modal-wide" onclick="event.stopPropagation()">
-    <span class="modal-close" onclick="closeVsxModalDirect()">&times;</span>
-    <h3>✨ <span class="lang-it">Database Stelle Variabili (AAVSO VSX)</span><span class="lang-en">Variable Stars Database (AAVSO VSX)</span></h3>
+<div class="modal-overlay" id="vsx-modal-overlay" aria-hidden="true" onclick="closeVsxModal(event)">
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="vsx-modal-title" onclick="event.stopPropagation()">
+    <button type="button" class="modal-close" aria-label="Chiudi / Close" onclick="closeVsxModalDirect()">&times;</button>
+    <h2 id="vsx-modal-title">✨ <span class="lang-it">Database Stelle Variabili (AAVSO VSX)</span><span class="lang-en">Variable Stars Database (AAVSO VSX)</span></h2>
     <p style="font-size: 11px; color: var(--text-muted);">
       <span class="lang-it">Elenco completo delle Stelle Variabili scoperte da Giuseppe Conzo.</span>
       <span class="lang-en">Complete List of Variable Stars and Stellar Systems Discovered by Giuseppe Conzo.</span>
     </p>
     
     <div style="display: flex; gap: 8px; margin: 12px 0 8px 0; flex-wrap: wrap; align-items: center; justify-content: space-between;">
-      <input type="text" id="vsx-search-input" class="search-input" placeholder="🔍 Search..." onkeyup="filterVsxTable()" style="width: 240px;">
+      <label class="sr-only" for="vsx-search-input"><span class="lang-it">Cerca nel database delle stelle variabili</span><span class="lang-en">Search the variable-star database</span></label><input type="search" id="vsx-search-input" class="search-input" placeholder="🔍 Search..." oninput="filterVsxTable()" style="width: 240px;">
       <div class="pub-filters" id="vsx-type-filters">
-        <button class="filter-btn active" onclick="filterVsxByType('ALL', this)">ALL</button>
-        <button class="filter-btn" onclick="filterVsxByType('EW', this)">EW</button>
-        <button class="filter-btn" onclick="filterVsxByType('DSCT', this)">DSCT</button>
-        <button class="filter-btn" onclick="filterVsxByType('EA', this)">EA</button>
-        <button class="filter-btn" onclick="filterVsxByType('ELL', this)">ELL</button>
+        <button type="button" class="filter-btn active" data-vsx-type="ALL" aria-pressed="true" onclick="filterVsxByType('ALL', this)">ALL</button>
+        <button type="button" class="filter-btn" data-vsx-type="EW" aria-pressed="false" onclick="filterVsxByType('EW', this)">EW</button>
+        <button type="button" class="filter-btn" data-vsx-type="DSCT" aria-pressed="false" onclick="filterVsxByType('DSCT', this)">DSCT</button>
+        <button type="button" class="filter-btn" data-vsx-type="EA" aria-pressed="false" onclick="filterVsxByType('EA', this)">EA</button>
+        <button type="button" class="filter-btn" data-vsx-type="ELL" aria-pressed="false" onclick="filterVsxByType('ELL', this)">ELL</button>
       </div>
     </div>
 
@@ -1127,18 +1389,19 @@ Autore di <span id="profile-total-pubs">16</span> articoli indicizzati su ADS/ar
     </div>
     <div style="margin-top: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: var(--text-muted);">
       <span id="vsx-counter">Totale record: 0</span>
-      <a href="https://vsx.aavso.org/" target="_blank" style="color: var(--nasa-blue); text-decoration: underline;">AAVSO VSX Official Database ↗</a>
+      <a href="https://vsx.aavso.org/" target="_blank" rel="noopener noreferrer" style="color: var(--nasa-blue); text-decoration: underline;">AAVSO VSX Official Database ↗</a>
     </div>
   </div>
 </div>
 
-<div id="toast">Notifica</div>
+<div id="toast" role="status" aria-live="polite">Notifica</div>
 
 <script>
 let currentFilter = 'all';
 let currentPlanetKey = null;
 let vsxDataCache = [];
 let currentVsxType = 'ALL';
+let lastFocusedElement = null;
 
 // Funzione JavaScript per il download diretto del PDF in formato europeo A4
 function downloadEuropeanPDF() {
@@ -1160,129 +1423,76 @@ function downloadEuropeanPDF() {
 }
 
 function updatePublicationCounters() {
-  const pubs = document.querySelectorAll('.pub');
+  const pubs = document.querySelectorAll('.pub[data-role="author"]');
   const totalPubs = pubs.length;
   let firstAuthorPubs = 0;
-
-  pubs.forEach(pub => {
-    if (pub.getAttribute('data-first') === 'true') {
-      firstAuthorPubs++;
-    }
-  });
-
-  const countString = `${totalPubs} / ${firstAuthorPubs}`;
-
+  pubs.forEach(pub => { if (pub.getAttribute('data-first') === 'true') firstAuthorPubs++; });
+  const ackPubs = document.querySelectorAll('.pub[data-role="acknowledgment"]').length;
   const metricNumEl = document.getElementById('metric-pubs-count');
-  if (metricNumEl) metricNumEl.textContent = countString;
-
+  if (metricNumEl) metricNumEl.textContent = `${totalPubs} / ${firstAuthorPubs}`;
   ['sec-total-pubs', 'sec-total-pubs-en', 'profile-total-pubs', 'profile-total-pubs-en'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = totalPubs;
+    const el = document.getElementById(id); if (el) el.textContent = totalPubs;
   });
-
   ['sec-first-pubs', 'sec-first-pubs-en', 'profile-first-pubs', 'profile-first-pubs-en'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = firstAuthorPubs;
+    const el = document.getElementById(id); if (el) el.textContent = firstAuthorPubs;
   });
-
+  ['profile-ack-pubs', 'profile-ack-pubs-en'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.textContent = ackPubs;
+  });
   updateTimelineCounts();
 }
 
 function updateExoplanetCounters() {
-  const exoCards = document.querySelectorAll('.exoplanet-item');
-  const count = exoCards.length;
-
-  const metricExoEl = document.getElementById('metric-exo-count');
-  const exoItEl = document.getElementById('exo-discovered-count-it');
-  const exoEnEl = document.getElementById('exo-discovered-count-en');
-
-  if (metricExoEl) metricExoEl.textContent = count;
-  if (exoItEl) exoItEl.textContent = count;
-  if (exoEnEl) exoEnEl.textContent = count;
+  const count = document.querySelectorAll('[data-exoplanet-card]').length;
+  ['metric-exo-count', 'exo-discovered-count-it', 'exo-discovered-count-en'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.textContent = count;
+  });
 }
 
 function updateTimelineCounts() {
-  const pubs = document.querySelectorAll('.pub');
+  const pubs = document.querySelectorAll('.pub[data-role="author"]');
   const yearCounts = {};
   const refereedCounts = {};
-
   pubs.forEach(pub => {
     const year = pub.getAttribute('data-year');
-    const isRefereed = pub.getAttribute('data-refereed') === 'true';
-    if (year) {
-      yearCounts[year] = (yearCounts[year] || 0) + 1;
-      if (isRefereed) {
-        refereedCounts[year] = (refereedCounts[year] || 0) + 1;
-      }
-    }
+    if (!year) return;
+    yearCounts[year] = (yearCounts[year] || 0) + 1;
+    if (pub.getAttribute('data-refereed') === 'true') refereedCounts[year] = (refereedCounts[year] || 0) + 1;
   });
-
   document.querySelectorAll('.timeline-item').forEach(item => {
-    const range = item.getAttribute('data-timeline-range');
-    const singleYear = item.getAttribute('data-timeline-year');
+    const years = (item.getAttribute('data-timeline-years') || '').split(',').filter(Boolean);
+    const total = years.reduce((sum, year) => sum + (yearCounts[year] || 0), 0);
+    const refereed = years.reduce((sum, year) => sum + (refereedCounts[year] || 0), 0);
     const countNumEl = item.querySelector('.count-num');
     const refNumEl = item.querySelector('.ref-num');
-    
-    if (!countNumEl || !refNumEl) return;
-
-    let totalForRange = 0;
-    let refereedForRange = 0;
-
-    if (range) {
-      const years = range.split(',');
-      years.forEach(y => {
-        const cleanY = y.trim();
-        totalForRange += (yearCounts[cleanY] || 0);
-        refereedForRange += (refereedCounts[cleanY] || 0);
-      });
-    } else if (singleYear) {
-      totalForRange = yearCounts[singleYear] || 0;
-      refereedForRange = refereedCounts[singleYear] || 0;
-    }
-
-    countNumEl.textContent = totalForRange;
-    refNumEl.textContent = refereedForRange;
+    if (countNumEl) countNumEl.textContent = total;
+    if (refNumEl) refNumEl.textContent = refereed;
+    item.onclick = () => scrollToYear(years.join(','));
+    item.onkeydown = event => activateCard(event, item);
   });
 }
 
-function generateBibtexFromPub(pubElement) {
-  const authorsRaw = pubElement.querySelector('.authors')?.innerText || '';
-  const authorsClean = authorsRaw.replace(/^\d{4}/, '').replace(/\[.*?\]/g, '').replace(/⭐/g, '').replace(/★/g, '').replace(/1° Autore/gi, '').replace(/1st Author/gi, '').trim();
-  
-  const title = pubElement.querySelector('.title')?.innerText.trim() || '';
-  const journalRaw = pubElement.querySelector('.journal')?.innerText.trim() || '';
-  const year = pubElement.getAttribute('data-year') || '2026';
-  
-  const firstAuthorToken = authorsClean.split(',')[0].replace(/[^a-zA-Z]/g, '').toLowerCase() || 'author';
-  const bibKey = firstAuthorToken + year + '_' + Math.random().toString(36).substring(2, 6);
-
-  return `@article{${bibKey},\n  author = {${authorsClean}},\n  title = {${title}},\n  journal = {${journalRaw}},\n  year = {${year}}\n}`;
+function publicationCitationData() {
+  const node = document.getElementById('publication-citation-data');
+  if (!node) return {};
+  try { return JSON.parse(node.textContent); } catch (e) { return {}; }
 }
 
-function copyBibtexDynamic(btn) {
-  const pubElement = btn.closest('.pub');
-  if (!pubElement) return;
-  const bibText = generateBibtexFromPub(pubElement);
-  navigator.clipboard.writeText(bibText).then(() => {
-    showToast(document.documentElement.lang === 'en' ? 'BibTeX entry copied!' : 'Voce BibTeX copiata!');
+function copyPublicationText(id, field) {
+  const entry = publicationCitationData()[id];
+  if (!entry || !entry[field]) return;
+  navigator.clipboard.writeText(entry[field]).then(() => {
+    showToast(document.documentElement.lang === 'en'
+      ? (field === 'bibtex' ? 'BibTeX entry copied!' : 'Citation copied!')
+      : (field === 'bibtex' ? 'Voce BibTeX copiata!' : 'Citazione copiata!'));
   });
 }
 
-function downloadAllBibtex() {
-  const pubs = document.querySelectorAll('.pub');
-  let allEntries = '';
-  pubs.forEach(pub => {
-    allEntries += generateBibtexFromPub(pub) + '\n\n';
-  });
-
-  const blob = new Blob([allEntries], { type: 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'Giuseppe_Conzo_Publications.bib';
-  a.click();
-  URL.revokeObjectURL(url);
-  showToast(document.documentElement.lang === 'en' ? 'Downloaded .bib file with all citations!' : 'File .bib con tutte le citazioni scaricato!');
+function activateCard(event, element) {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    element.click();
+  }
 }
 
 const planetData = {
@@ -1351,63 +1561,75 @@ const planetData = {
   }
 };
 
-function switchLang(lang) {
+function switchLang(lang, savePreference = true) {
+  if (lang !== 'it' && lang !== 'en') lang = 'en';
   document.documentElement.lang = lang;
-  document.getElementById('btn-it').classList.toggle('active', lang === 'it');
-  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-  
-  document.getElementById('search-bar').placeholder = lang === 'en' ? '🔍 Search...' : '🔍 Cerca...';
-
-  if (lang === 'it') {
-    document.getElementById('browser-title').textContent = "Giuseppe Conzo - CV Scientifico";
-  } else {
-    document.getElementById('browser-title').textContent = "Giuseppe Conzo - Scientific CV";
+  const btnIt = document.getElementById('btn-it');
+  const btnEn = document.getElementById('btn-en');
+  if (btnIt) { btnIt.classList.toggle('active', lang === 'it'); btnIt.setAttribute('aria-pressed', String(lang === 'it')); }
+  if (btnEn) { btnEn.classList.toggle('active', lang === 'en'); btnEn.setAttribute('aria-pressed', String(lang === 'en')); }
+  const search = document.getElementById('search-bar');
+  if (search) search.placeholder = lang === 'en' ? '🔍 Search...' : '🔍 Cerca...';
+  const vsxSearch = document.getElementById('vsx-search-input');
+  if (vsxSearch) vsxSearch.placeholder = lang === 'en' ? '🔍 Search...' : '🔍 Cerca...';
+  document.title = lang === 'it' ? 'Giuseppe Conzo - CV Scientifico' : 'Giuseppe Conzo - Scientific CV';
+  updateThemeButton();
+  if (currentPlanetKey) renderModalContent(currentPlanetKey);
+  if (savePreference) {
+    try { localStorage.setItem('cv_lang_v3', lang); } catch (e) {}
   }
+}
 
-  if (currentPlanetKey) {
-    renderModalContent(currentPlanetKey);
-  }
-
-  localStorage.setItem('cv_lang_v3', lang);
+function updateThemeButton() {
+  const button = document.getElementById('theme-toggle');
+  if (!button) return;
+  const isDark = document.body.classList.contains('dark-theme');
+  button.textContent = isDark ? 'Light' : 'Dark';
+  button.setAttribute('aria-pressed', String(isDark));
+  button.setAttribute('aria-label', document.documentElement.lang === 'it'
+    ? (isDark ? 'Passa al tema chiaro' : 'Passa al tema scuro')
+    : (isDark ? 'Switch to light theme' : 'Switch to dark theme'));
 }
 
 function toggleTheme() {
   document.body.classList.toggle('dark-theme');
   const isDark = document.body.classList.contains('dark-theme');
-  document.getElementById('theme-toggle').textContent = isDark ? 'Light' : 'Dark';
-  localStorage.setItem('cv_theme', isDark ? 'dark' : 'light');
+  updateThemeButton();
+  try { localStorage.setItem('cv_theme', isDark ? 'dark' : 'light'); } catch (e) {}
 }
 
 function filterPubs(type, btn) {
   currentFilter = type;
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
+  document.querySelectorAll('.pub-toolbar [data-filter]').forEach(button => {
+    const selected = button === btn || button.getAttribute('data-filter') === type;
+    button.classList.toggle('active', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  });
   applySearch();
 }
 
 function applySearch() {
-  const query = document.getElementById('search-bar').value.toLowerCase();
-  const pubs = document.querySelectorAll('.pub');
-  
-  pubs.forEach(pub => {
-    const text = pub.textContent.toLowerCase();
-    const matchesSearch = text.includes(query);
+  const query = (document.getElementById('search-bar')?.value || '').trim().toLowerCase();
+  let visibleCount = 0;
+  document.querySelectorAll('.pub').forEach(pub => {
+    const matchesSearch = !query || pub.textContent.toLowerCase().includes(query);
     let matchesFilter = true;
-    
-    if (currentFilter === 'first') {
-      matchesFilter = pub.getAttribute('data-first') === 'true';
-    } else if (currentFilter === 'discovery') {
-      matchesFilter = pub.getAttribute('data-discovery') === 'true';
-    }
-    
-    pub.style.display = (matchesSearch && matchesFilter) ? 'block' : 'none';
+    if (currentFilter === 'first') matchesFilter = pub.getAttribute('data-first') === 'true';
+    if (currentFilter === 'discovery') matchesFilter = pub.getAttribute('data-discovery') === 'true';
+    const visible = matchesSearch && matchesFilter;
+    pub.hidden = !visible;
+    if (visible) visibleCount++;
   });
+  document.querySelectorAll('[data-publication-category]').forEach(category => {
+    const hasVisible = Array.from(category.querySelectorAll('.pub')).some(pub => !pub.hidden);
+    category.hidden = !hasVisible;
+  });
+  const noResults = document.getElementById('pub-no-results');
+  if (noResults) noResults.hidden = visibleCount !== 0;
 }
 
-function copyCitation(btn, citationText) {
-  navigator.clipboard.writeText(citationText).then(() => {
-    showToast(document.documentElement.lang === 'en' ? 'Citation copied!' : 'Citazione copiata!');
-  });
+function copyCitation(id) {
+  copyPublicationText(id, 'citation');
 }
 
 function showToast(msg) {
@@ -1419,30 +1641,23 @@ function showToast(msg) {
 
 function scrollToYear(yearStr) {
   currentFilter = 'all';
-  document.querySelectorAll('.pub-filters .filter-btn').forEach((b, idx) => {
-    b.classList.toggle('active', idx === 0);
+  document.querySelectorAll('.pub-toolbar [data-filter]').forEach(button => {
+    const selected = button.getAttribute('data-filter') === 'all';
+    button.classList.toggle('active', selected);
+    button.setAttribute('aria-pressed', String(selected));
   });
   const searchInput = document.getElementById('search-bar');
   if (searchInput) searchInput.value = '';
   applySearch();
-
-  const yearsArray = yearStr.includes(',') ? yearStr.split(',') : [yearStr];
-  
-  const targetPubs = Array.from(document.querySelectorAll('.pub')).filter(pub => {
-    const pubYear = pub.getAttribute('data-year');
-    return yearsArray.includes(pubYear);
-  });
-
+  const yearsArray = yearStr.split(',').map(year => year.trim()).filter(Boolean);
+  const targetPubs = Array.from(document.querySelectorAll('.pub[data-role="author"]')).filter(pub => yearsArray.includes(pub.getAttribute('data-year')));
   if (targetPubs.length > 0) {
-    targetPubs[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
-    
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    targetPubs[0].scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
     targetPubs.forEach(pub => {
-      pub.style.transition = 'background 0.5s';
-      const origBg = pub.style.background;
+      const originalBackground = pub.style.background;
       pub.style.background = 'var(--highlight-bg)';
-      setTimeout(() => { 
-        pub.style.background = origBg; 
-      }, 1800);
+      setTimeout(() => { pub.style.background = originalBackground; }, 1800);
     });
   }
 }
@@ -1465,9 +1680,13 @@ function renderModalContent(key) {
 }
 
 function openModal(key) {
+  lastFocusedElement = document.activeElement;
   currentPlanetKey = key;
   renderModalContent(key);
-  document.getElementById('modal-overlay').classList.add('active');
+  const overlay = document.getElementById('modal-overlay');
+  overlay.classList.add('active');
+  overlay.setAttribute('aria-hidden', 'false');
+  overlay.querySelector('.modal-close')?.focus();
 }
 
 function closeModal(e) {
@@ -1475,15 +1694,20 @@ function closeModal(e) {
 }
 
 function closeModalDirect() {
-  document.getElementById('modal-overlay').classList.remove('active');
+  const overlay = document.getElementById('modal-overlay');
+  overlay.classList.remove('active');
+  overlay.setAttribute('aria-hidden', 'true');
   currentPlanetKey = null;
+  if (lastFocusedElement) lastFocusedElement.focus();
 }
 
 function openVsxModal() {
-  document.getElementById('vsx-modal-overlay').classList.add('active');
-  if (vsxDataCache.length === 0) {
-    loadVsxCsv();
-  }
+  lastFocusedElement = document.activeElement;
+  const overlay = document.getElementById('vsx-modal-overlay');
+  overlay.classList.add('active');
+  overlay.setAttribute('aria-hidden', 'false');
+  overlay.querySelector('.modal-close')?.focus();
+  if (vsxDataCache.length === 0) loadVsxCsv();
 }
 
 function closeVsxModal(e) {
@@ -1491,7 +1715,10 @@ function closeVsxModal(e) {
 }
 
 function closeVsxModalDirect() {
-  document.getElementById('vsx-modal-overlay').classList.remove('active');
+  const overlay = document.getElementById('vsx-modal-overlay');
+  overlay.classList.remove('active');
+  overlay.setAttribute('aria-hidden', 'true');
+  if (lastFocusedElement) lastFocusedElement.focus();
 }
 
 function parseCSV(text) {
@@ -1578,7 +1805,7 @@ function renderVsxTable(data) {
       <td><span class="badge" style="background:var(--nasa-blue);">${item.Type || '-'}</span></td>
       <td style="font-family:'JetBrains Mono',monospace;">${item.Period || '-'}</td>
       <td style="font-family:'JetBrains Mono',monospace; font-size:9.5px;">${item.Mag || '-'}</td>
-      <td><a href="${vsxUrl}" target="_blank">VSX ↗</a></td>
+      <td><a href="${vsxUrl}" target="_blank" rel="noopener noreferrer">VSX ↗</a></td>
     `;
     tbody.appendChild(tr);
   });
@@ -1588,11 +1815,11 @@ function renderVsxTable(data) {
 
 function filterVsxByType(type, btn) {
   currentVsxType = type;
-  const container = document.getElementById('vsx-type-filters');
-  if (container) {
-    container.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  }
-  if (btn) btn.classList.add('active');
+  document.querySelectorAll('#vsx-type-filters [data-vsx-type]').forEach(button => {
+    const selected = button === btn || button.getAttribute('data-vsx-type') === type;
+    button.classList.toggle('active', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  });
   filterVsxTable();
 }
 
@@ -1612,11 +1839,26 @@ function filterVsxTable() {
   renderVsxTable(filtered);
 }
 
+document.addEventListener('click', event => {
+  const citationButton = event.target.closest('[data-copy-citation]');
+  if (citationButton) copyPublicationText(citationButton.getAttribute('data-copy-citation'), 'citation');
+  const bibtexButton = event.target.closest('[data-copy-bibtex]');
+  if (bibtexButton) copyPublicationText(bibtexButton.getAttribute('data-copy-bibtex'), 'bibtex');
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  if (document.getElementById('modal-overlay')?.classList.contains('active')) closeModalDirect();
+  if (document.getElementById('vsx-modal-overlay')?.classList.contains('active')) closeVsxModalDirect();
+});
+
 document.addEventListener("DOMContentLoaded", () => {
-  switchLang('en');
+  switchLang(document.documentElement.lang || 'en', false);
+  updateThemeButton();
   updatePublicationCounters();
-  updateExoplanetCounters(); // Aggiunto per rendere dinamico il conteggio degli esopianeti dalle card effettive
-  loadVsxCsv(); // Avvia il caricamento automatico e il calcolo dinamico del CSV all'avvio
+  updateExoplanetCounters();
+  applySearch();
+  loadVsxCsv();
 });
 </script>
 </body>

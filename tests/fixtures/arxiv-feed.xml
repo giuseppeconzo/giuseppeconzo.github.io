@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2701.00002v1</id>
+    <published>2027-01-04T00:00:00Z</published>
+    <title>An accepted arXiv paper</title>
+    <author><name>Ada Rossi</name></author>
+    <author><name>Giuseppe Conzo</name></author>
+    <arxiv:comment>Accepted in Astronomy and Astrophysics</arxiv:comment>
+  </entry>
+</feed>
