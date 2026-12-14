@@ -1,0 +1,77 @@
+name: Update publications
+
+on:
+  schedule:
+    # Weekly, Monday 06:17 UTC.
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-publications
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run offline tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Fetch ORCID/Crossref/arXiv and render
+        run: python scripts/update_publications.py --update
+
+      - name: Validate rendered site
+        run: python scripts/update_publications.py --check
+
+      - name: Open or update pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$(git status --porcelain)" ]]; then
+            echo "No publication changes."
+            exit 0
+          fi
+
+          branch="automation/publications-update"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin "$branch" || true
+          git checkout -B "$branch"
+          git add index.html export-bibtex.bib data/publications.json data/publication-candidates.json
+          git commit -m "Update publications from ORCID/Crossref/arXiv"
+          git push --force-with-lease origin "$branch"
+
+          cat > /tmp/publication-pr-body.md <<'EOF'
+          Automated weekly publication check.
+
+          Rules applied:
+          - only works with Giuseppe Conzo verified as an author in Crossref/arXiv metadata are added automatically;
+          - ambiguous and acknowledgment-only works are listed in `data/publication-candidates.json` and are not published;
+          - Gliese 48 b, TIC 393818343 c and the duplicate ExoClock III VizieR dataset remain on hold;
+          - authored counts exclude acknowledgment-only contributions.
+
+          Please review the diff before merging. No direct commit to `main` is made by this workflow.
+          EOF
+
+          state="$(gh pr view "$branch" --json state --jq .state 2>/dev/null || true)"
+          if [[ "$state" == "OPEN" ]]; then
+            gh pr edit "$branch" --title "Update publications" --body-file /tmp/publication-pr-body.md
+          else
+            gh pr create --base main --head "$branch" --title "Update publications" --body-file /tmp/publication-pr-body.md
+          fi
