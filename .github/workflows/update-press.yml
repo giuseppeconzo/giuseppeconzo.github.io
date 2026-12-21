@@ -1,0 +1,82 @@
+name: Update press
+
+on:
+  schedule:
+    # Weekly, Monday 05:47 UTC (before the publications update).
+    - cron: "47 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-press
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run offline tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Search news sources and render press section
+        run: python scripts/update_press.py --update
+
+      - name: Validate rendered site
+        run: python scripts/update_press.py --check
+
+      - name: Open or update pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$(git status --porcelain)" ]]; then
+            echo "No press changes."
+            exit 0
+          fi
+
+          branch="automation/press-update"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin "$branch" || true
+          git checkout -B "$branch"
+          git add index.html data/press.json data/press-candidates.json
+          git commit -m "Update press coverage from news sources"
+          git push --force-with-lease origin "$branch"
+
+          cat > /tmp/press-pr-body.md <<'EOF'
+          Automated weekly press check.
+
+          Rules applied:
+          - only articles from allowlisted outlets (major newspapers, science
+            magazines, agencies, institutions) are added automatically,
+            at most 3 per run;
+          - everything else is listed in `data/press-candidates.json` and is
+            not published;
+          - articles about works on hold (Gliese 48 b / Ross 318 b,
+            TIC 393818343 c) are never auto-added;
+          - deduplication by normalised URL and title.
+
+          Please review the diff before merging. No direct commit to `main`
+          is made by this workflow.
+          EOF
+
+          state="$(gh pr view "$branch" --json state --jq .state 2>/dev/null || true)"
+          if [[ "$state" == "OPEN" ]]; then
+            gh pr edit "$branch" --title "Update press coverage" --body-file /tmp/press-pr-body.md
+          else
+            gh pr create --base main --head "$branch" --title "Update press coverage" --body-file /tmp/press-pr-body.md
+          fi
