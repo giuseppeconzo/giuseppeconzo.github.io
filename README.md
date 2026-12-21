@@ -86,3 +86,20 @@ Actions repository secret named `NASA_ADS_API_TOKEN` under
 **Settings → Secrets and variables → Actions**. Never commit the token or send
 it in chat. The workflow can then expose it to the update step as an
 environment variable from `secrets.NASA_ADS_API_TOKEN`.
+
+## Press & Media automation
+
+The Press section is rendered from `data/press.json` by
+`scripts/update_press.py` (`--render` / `--check` offline, `--update` for
+discovery). The `Update press` workflow runs every Monday at 05:47 UTC,
+searches free keyless news sources (Google News RSS, Bing News RSS, GDELT)
+for articles about Giuseppe Conzo, and opens a pull request from
+`automation/press-update` only if something changed. Only allowlisted
+outlets (major newspapers, science magazines, agencies, institutions) are
+added automatically, at most 3 per run; everything else lands in
+`data/press-candidates.json` and is never published automatically.
+Articles about works on hold (Gliese 48 b / Ross 318 b, TIC 393818343 c)
+are never auto-added. To publish a pending candidate, move its entry into
+`data/press.json` (adding an English title) in a pull request and re-render.
+The press list shows at most 6 cards; beyond that it scrolls vertically
+inside the same physical space.

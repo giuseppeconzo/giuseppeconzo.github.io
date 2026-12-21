@@ -185,6 +185,15 @@ body.dark-theme .ads-metrics-widget .widget-header { color: #60A5FA; }
 body.dark-theme .media-tag { color: #60A5FA; }
 .media-title { font-size: 11px; font-weight: 600; line-height: 1.35; margin-bottom: 6px; color: var(--text-main); }
 .media-source { font-size: 9.5px; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+/* Press list: at most 6 cards visible (2 rows x 3); beyond that it scrolls
+   vertically inside the same physical space instead of growing the page. */
+.media-card { min-height: 88px; }
+.media-grid-scroll { max-height: calc(2 * 88px + 10px); overflow-y: auto; padding: 2px 8px 2px 2px; scrollbar-width: thin; scrollbar-color: var(--nasa-blue) transparent; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.media-grid-scroll::-webkit-scrollbar { width: 8px; }
+.media-grid-scroll::-webkit-scrollbar-thumb { background: var(--nasa-blue); border-radius: 4px; }
+.media-grid-scroll::-webkit-scrollbar-track { background: transparent; }
+body.dark-theme .media-grid-scroll { scrollbar-color: #60A5FA transparent; }
+body.dark-theme .media-grid-scroll::-webkit-scrollbar-thumb { background: #60A5FA; }
 
 .timeline { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
 .timeline-item { display: flex; align-items: center; justify-content: space-between; font-size: 10.5px; cursor: pointer; padding: 4px 6px; border-radius: 4px; transition: background 0.2s; }
@@ -751,34 +760,35 @@ Autore o coautore di <span id="profile-total-pubs">16</span> lavori tra il 2020 
       <h2 class="section-title">
         📰 <span class="lang-it">Rassegna Stampa & Media (Public Outreach)</span><span class="lang-en">Press & Media Coverage (Public Outreach)</span>
       </h2>
-      <div class="media-grid">
-<!--         <a href="https://www.uniparthenope.it/Portale-Ateneo/articolo/Dalla_Parthenope_alle_stelle__un26d6684593094960b6ff1d6a5977bc30" target="_blank" rel="noopener noreferrer" class="media-card">
+      <!-- PRESS:START -->
+      <div class="media-grid media-grid-scroll" tabindex="0" role="region" aria-label="Press and media coverage">
+        <a href="https://www.libero.it/magazine/news/astrofili-italiani-individuano-possibile-pianeta-grande-tre-volte-terra-anno-dura-17-ore-236025" target="_blank" rel="noopener noreferrer" class="media-card">
           <div>
-            <div class="media-tag"><span class="lang-it">Università Parthenope</span><span class="lang-en">Parthenope University</span></div>
-            <div class="media-title"><span class="lang-it">Dalla Parthenope alle stelle: una scoperta che parla anche di noi</span><span class="lang-en">From Parthenope to the stars: a discovery that also speaks about us</span></div>
+            <div class="media-tag">Libero Magazine</div>
+            <div class="media-title"><span class="lang-it">Federico Velardo e Giuseppe Conzo individuano un possibile esopianeta dove un anno dura appena 17 ore</span><span class="lang-en">Federico Velardo and Giuseppe Conzo identify a possible exoplanet where a year lasts just 17 hours</span></div>
           </div>
-          <div class="media-source"><span>Università Parthenope</span> <span>2026 🔗</span></div>
-        </a>		 -->
-<!--         <a href="https://www.corriere.it/tecnologia/26_giugno_26/scoperta-una-super-terra-a-28-anni-luce-dal-sistema-solare-e-nella-zona-abitabile-della-sua-stella-f3649d37-d2d1-48ed-a70c-de46a2382xlk.shtml" target="_blank" rel="noopener noreferrer" class="media-card">
+          <div class="media-source"><span>Libero Magazine</span> <span>2026 🔗</span></div>
+        </a>
+        <a href="https://www.uai.it/sito/uai-news/scoperto-un-nuovo-esopianeta-a-quasi-300-anni-luce-dal-pianeta-terra/" target="_blank" rel="noopener noreferrer" class="media-card">
           <div>
-            <div class="media-tag">Corriere della Sera</div>
-            <div class="media-title"><span class="lang-it">Scoperta una Super-Terra a 28 anni luce dal Sistema Solare (Gliese 48 b)</span><span class="lang-en">Discovery of a Super-Earth 28 light-years from the Solar System (Gliese 48 b)</span></div>
+            <div class="media-tag">Unione Astrofili Italiani</div>
+            <div class="media-title"><span class="lang-it">Scoperto un nuovo esopianeta a quasi 300 anni luce dal pianeta Terra</span><span class="lang-en">New exoplanet discovered almost 300 light-years from Earth</span></div>
           </div>
-          <div class="media-source"><span>Corriere della Sera</span> <span>2026 🔗</span></div>
-        </a> -->
-        <a href="https://www.ilmessaggero.it/scienza/toi_6883_b_esopianeta_scoperto_astrofili_italiani_giuseppe_conzo_mara_moriconi_simile_giove_nasa-8162412.html" target="_blank" rel="noopener noreferrer" class="media-card">
+          <div class="media-source"><span>Unione Astrofili Italiani</span> <span>2026 🔗</span></div>
+        </a>
+        <a href="https://www.ansa.it/canale_scienza/notizie/spazio_astronomia/2026/12/10/due-astrofili-italiani-scoprono-un-pianeta-alieno-_678156e0-3426-46e5-bf13-6107772b287e.html" target="_blank" rel="noopener noreferrer" class="media-card">
           <div>
-            <div class="media-tag">Il Messaggero</div>
-            <div class="media-title"><span class="lang-it">TOI-6883b: Esopianeta simile a Giove scoperto da astrofili italiani</span><span class="lang-en">TOI-6883b: Jupiter-like exoplanet discovered by Italian amateur astronomers</span></div>
+            <div class="media-tag">ANSA Scienza</div>
+            <div class="media-title"><span class="lang-it">Due astrofili italiani scoprono un pianeta alieno</span><span class="lang-en">Two Italian amateur astronomers discover an alien planet</span></div>
           </div>
-          <div class="media-source"><span>Il Messaggero</span> <span>2024 🔗</span></div>
+          <div class="media-source"><span>ANSA Scienza</span> <span>2026 🔗</span></div>
         </a>
         <a href="https://www.ansa.it/canale_scienza/notizie/spazio_astronomia/2025/06/14/ha-una-compagna-la-stella-dellesopianeta-scoperto-nel-2024-_96682f1b-8df3-44d4-8f7f-3abed50fae0e.html" target="_blank" rel="noopener noreferrer" class="media-card">
           <div>
             <div class="media-tag">ANSA Scienza</div>
-            <div class="media-title"><span class="lang-it">Ha una compagna la stella dell'esopianeta scoperto nel 2024 (TOI-6883AB)</span><span class="lang-en">The host star of the exoplanet discovered in 2024 has a companion (TOI-6883AB)</span></div>
+            <div class="media-title"><span class="lang-it">Ha una compagna la stella dell&#x27;esopianeta scoperto nel 2024 (TOI-6883AB)</span><span class="lang-en">The host star of the exoplanet discovered in 2024 has a companion (TOI-6883AB)</span></div>
           </div>
-          <div class="media-source"><span>ANSA</span> <span>2025 🔗</span></div>
+          <div class="media-source"><span>ANSA Scienza</span> <span>2025 🔗</span></div>
         </a>
         <a href="https://www.tgcom24.mediaset.it/spazio/ricostruzione-movimento-pianeti-enigmatici_98435011-202502k.shtml" target="_blank" rel="noopener noreferrer" class="media-card">
           <div>
@@ -787,14 +797,29 @@ Autore o coautore di <span id="profile-total-pubs">16</span> lavori tra il 2020 
           </div>
           <div class="media-source"><span>TGcom24</span> <span>2025 🔗</span></div>
         </a>
+        <a href="https://www.ilmessaggero.it/scienza/toi_6883_b_esopianeta_scoperto_astrofili_italiani_giuseppe_conzo_mara_moriconi_simile_giove_nasa-8162412.html" target="_blank" rel="noopener noreferrer" class="media-card">
+          <div>
+            <div class="media-tag">Il Messaggero</div>
+            <div class="media-title"><span class="lang-it">TOI-6883b: Esopianeta simile a Giove scoperto da astrofili italiani</span><span class="lang-en">TOI-6883b: Jupiter-like exoplanet discovered by Italian amateur astronomers</span></div>
+          </div>
+          <div class="media-source"><span>Il Messaggero</span> <span>2024 🔗</span></div>
+        </a>
         <a href="https://www.repubblica.it/scienze/2016/03/10/foto/ecco_come_sarebbe_la_cometa_di_rosetta_a_colori-135162702/1/" target="_blank" rel="noopener noreferrer" class="media-card">
           <div>
             <div class="media-tag">La Repubblica</div>
-            <div class="media-title"><span class="lang-it">Ecco come sarebbe la cometa di Rosetta a colori</span><span class="lang-en">Here is what Rosetta's comet would look like in color</span></div>
+            <div class="media-title"><span class="lang-it">Ecco come sarebbe la cometa di Rosetta a colori</span><span class="lang-en">Here is what Rosetta&#x27;s comet would look like in color</span></div>
           </div>
           <div class="media-source"><span>La Repubblica</span> <span>2016 🔗</span></div>
         </a>
+        <a href="http://www.media.inaf.it/2016/02/15/cometa-rosetta-a-colori/" target="_blank" rel="noopener noreferrer" class="media-card">
+          <div>
+            <div class="media-tag">Media INAF</div>
+            <div class="media-title"><span class="lang-it">Voglio una cometa tutta colorata</span><span class="lang-en">I want a comet in full colour</span></div>
+          </div>
+          <div class="media-source"><span>Media INAF</span> <span>2016 🔗</span></div>
+        </a>
       </div>
+      <!-- PRESS:END -->
 
       <h2 class="section-title">
         📚 

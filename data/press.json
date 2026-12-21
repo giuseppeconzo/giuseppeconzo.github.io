@@ -1,0 +1,76 @@
+{
+  "items": [
+    {
+      "id": "libero-2026-tic9066956",
+      "outlet": "Libero Magazine",
+      "title_it": "Federico Velardo e Giuseppe Conzo individuano un possibile esopianeta dove un anno dura appena 17 ore",
+      "title_en": "Federico Velardo and Giuseppe Conzo identify a possible exoplanet where a year lasts just 17 hours",
+      "date": "2026-12-16",
+      "url": "https://www.libero.it/magazine/news/astrofili-italiani-individuano-possibile-pianeta-grande-tre-volte-terra-anno-dura-17-ore-236025",
+      "source": "manual"
+    },
+    {
+      "id": "uai-2026-tic9066956",
+      "outlet": "Unione Astrofili Italiani",
+      "title_it": "Scoperto un nuovo esopianeta a quasi 300 anni luce dal pianeta Terra",
+      "title_en": "New exoplanet discovered almost 300 light-years from Earth",
+      "date": "2026-12-12",
+      "url": "https://www.uai.it/sito/uai-news/scoperto-un-nuovo-esopianeta-a-quasi-300-anni-luce-dal-pianeta-terra/",
+      "source": "manual"
+    },
+    {
+      "id": "ansa-2026-tic9066956",
+      "outlet": "ANSA Scienza",
+      "title_it": "Due astrofili italiani scoprono un pianeta alieno",
+      "title_en": "Two Italian amateur astronomers discover an alien planet",
+      "date": "2026-12-10",
+      "url": "https://www.ansa.it/canale_scienza/notizie/spazio_astronomia/2026/12/10/due-astrofili-italiani-scoprono-un-pianeta-alieno-_678156e0-3426-46e5-bf13-6107772b287e.html",
+      "source": "manual"
+    },
+    {
+      "id": "ansa-2025-toi6883ab",
+      "outlet": "ANSA Scienza",
+      "title_it": "Ha una compagna la stella dell'esopianeta scoperto nel 2024 (TOI-6883AB)",
+      "title_en": "The host star of the exoplanet discovered in 2024 has a companion (TOI-6883AB)",
+      "date": "2025-06-14",
+      "url": "https://www.ansa.it/canale_scienza/notizie/spazio_astronomia/2025/06/14/ha-una-compagna-la-stella-dellesopianeta-scoperto-nel-2024-_96682f1b-8df3-44d4-8f7f-3abed50fae0e.html",
+      "source": "manual"
+    },
+    {
+      "id": "tgcom24-2025-pianeti-enigmatici",
+      "outlet": "TGcom24",
+      "title_it": "Ricostruzione del movimento dei pianeti enigmatici",
+      "title_en": "Reconstructing the motion of enigmatic planets",
+      "date": "2025-02-01",
+      "url": "https://www.tgcom24.mediaset.it/spazio/ricostruzione-movimento-pianeti-enigmatici_98435011-202502k.shtml",
+      "source": "manual"
+    },
+    {
+      "id": "messaggero-2024-toi6883b",
+      "outlet": "Il Messaggero",
+      "title_it": "TOI-6883b: Esopianeta simile a Giove scoperto da astrofili italiani",
+      "title_en": "TOI-6883b: Jupiter-like exoplanet discovered by Italian amateur astronomers",
+      "date": "2024-01-01",
+      "url": "https://www.ilmessaggero.it/scienza/toi_6883_b_esopianeta_scoperto_astrofili_italiani_giuseppe_conzo_mara_moriconi_simile_giove_nasa-8162412.html",
+      "source": "manual"
+    },
+    {
+      "id": "repubblica-2016-rosetta",
+      "outlet": "La Repubblica",
+      "title_it": "Ecco come sarebbe la cometa di Rosetta a colori",
+      "title_en": "Here is what Rosetta's comet would look like in color",
+      "date": "2016-03-10",
+      "url": "https://www.repubblica.it/scienze/2016/03/10/foto/ecco_come_sarebbe_la_cometa_di_rosetta_a_colori-135162702/1/",
+      "source": "manual"
+    },
+    {
+      "id": "mediainaf-2016-rosetta",
+      "outlet": "Media INAF",
+      "title_it": "Voglio una cometa tutta colorata",
+      "title_en": "I want a comet in full colour",
+      "date": "2016-02-15",
+      "url": "http://www.media.inaf.it/2016/02/15/cometa-rosetta-a-colori/",
+      "source": "manual"
+    }
+  ]
+}
