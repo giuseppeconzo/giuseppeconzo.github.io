@@ -1,8 +1,55 @@
 {
   "schema_version": 1,
   "orcid": "0000-0002-2412-1558",
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-21",
   "publications": [
+    {
+      "date": "2026-12-18",
+      "volume": null,
+      "issue": null,
+      "pages": null,
+      "article_number": null,
+      "doi": null,
+      "data_doi": null,
+      "arxiv": "2612.30821",
+      "ads_bibcode": "2026ARXIV261230821C",
+      "url": "https://arxiv.org/abs/2612.30821",
+      "role": "author",
+      "first_author": true,
+      "discovery": false,
+      "refereed": false,
+      "status": "preprint",
+      "notes": {
+        "it": "Preprint; tre candidate comete Kreutz in dati Parker Solar Probe/WISPR, segnalate a Sungrazer, conferma ufficiale pendente.",
+        "en": "Preprint; three Kreutz comet candidates in Parker Solar Probe/WISPR data, reported to Sungrazer, official confirmation pending."
+      },
+      "authors_full": [
+        "Conzo, Giuseppe"
+      ],
+      "authors_complete": true,
+      "bibtex": "@misc{2026arXiv261230821C,\n  author = {Conzo, Giuseppe},\n  title = {Three Kreutz comet candidates in recent Parker Solar Probe/WISPR encounters},\n  year = {2026},\n  eprint = {2612.30821},\n  archivePrefix = {arXiv},\n  primaryClass = {astro-ph.EP},\n  url = {https://arxiv.org/abs/2612.30821}\n}",
+      "source": {
+        "kind": "curated",
+        "detail": "Added manually 2026-12-21 on Giuseppe Conzo's instruction; arXiv metadata verified, not yet in ORCID record"
+      },
+      "override_fields": [
+        "role",
+        "category",
+        "first_author",
+        "discovery",
+        "authors_display",
+        "notes",
+        "citation"
+      ],
+      "hold": false,
+      "id": "conzo-2026-wispr-kreutz",
+      "title": "Three Kreutz comet candidates in recent Parker Solar Probe/WISPR encounters",
+      "authors_display": "Conzo G.",
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "category": "preprints",
+      "citation": "Conzo, 2026, arXiv:2612.30821"
+    },
     {
       "date": "2026-12-06",
       "volume": null,
