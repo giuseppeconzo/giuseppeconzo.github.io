@@ -26,7 +26,7 @@ class PublicationDataTests(unittest.TestCase):
         data = load_data()
         self.assertEqual(
             updater.counts(data),
-            {"authored": 15, "first_author": 8, "acknowledgments": 2},
+            {"authored": 16, "first_author": 9, "acknowledgments": 2},
         )
         by_category = {}
         for record in data["publications"]:
@@ -34,7 +34,7 @@ class PublicationDataTests(unittest.TestCase):
         self.assertEqual(
             by_category,
             {
-                "preprints": 2,
+                "preprints": 3,
                 "refereed": 4,
                 "research-notes": 3,
                 "open-journals": 6,
@@ -53,7 +53,7 @@ class PublicationDataTests(unittest.TestCase):
         rnaas = records["conzo-2022-rnaas-6-275"]
         self.assertEqual((rnaas["volume"], rnaas["issue"], rnaas["article_number"]), ("6", "12", "275"))
         self.assertEqual(rnaas["doi"], "10.3847/2515-5172/acad04")
-        self.assertEqual(records["conzo-2022-oevj-229-1"]["doi"], "10.5817/OEJV2022-0229")
+        self.assertEqual(records["conzo-2022-oevj-229-1"]["doi"], "10.5817/oejv2022-0229")
         self.assertEqual(records["conzo-2022-oevj-229-1"]["arxiv"], "2206.04926")
         self.assertEqual(records["bianciardi-2023-tnsan-213-1"]["doi"], "10.48550/arXiv.2307.05612")
         self.assertEqual(records["heidari-2026-sophie-tess"]["status"], "accepted")
@@ -75,7 +75,7 @@ class PublicationDataTests(unittest.TestCase):
         self.assertIn("<strong class=\"count-num\">4</strong>", timeline)
         self.assertIn('data-timeline-years="2022,2021,2020"', timeline)
         bibtex = updater.render_bibtex(data)
-        self.assertEqual(bibtex.count("\n@"), 17)
+        self.assertEqual(bibtex.count("\n@"), 18)
         self.assertNotIn("2026OEJV..273....1C", bibtex)
         self.assertNotIn("2024arXiv241007425C", bibtex)
         self.assertNotIn("2023yCat..22650004K", bibtex)
@@ -132,7 +132,7 @@ class MergeRuleTests(unittest.TestCase):
         ]
         stats = updater.merge_remote_records(data, candidates, remotes, today="2027-01-01")
         self.assertEqual(stats["held"], 3)
-        self.assertEqual(updater.counts(data)["authored"], 15)
+        self.assertEqual(updater.counts(data)["authored"], 16)
         self.assertEqual(candidates["candidates"], [])
 
     def test_acknowledgment_only_and_unverified_works_become_candidates(self):
@@ -163,7 +163,7 @@ class MergeRuleTests(unittest.TestCase):
         ]
         stats = updater.merge_remote_records(data, candidates, remotes, today="2027-01-01")
         self.assertEqual(stats["candidates_added"], 3)
-        self.assertEqual(updater.counts(data)["authored"], 15)
+        self.assertEqual(updater.counts(data)["authored"], 16)
         reasons = {candidate["reason"] for candidate in candidates["candidates"]}
         self.assertEqual(
             reasons,
@@ -184,7 +184,7 @@ class MergeRuleTests(unittest.TestCase):
         )
         stats = updater.merge_remote_records(data, candidates, [remote, copy.deepcopy(remote)], today="2027-02-03")
         self.assertEqual(stats["added"], 1)
-        self.assertEqual(updater.counts(data)["authored"], 16)
+        self.assertEqual(updater.counts(data)["authored"], 17)
         added = updater.find_match(data["publications"], remote)
         self.assertEqual(added["category"], "refereed")
         self.assertFalse(added["first_author"])
@@ -216,7 +216,7 @@ class MergeRuleTests(unittest.TestCase):
         self.assertTrue(after["discovery"])
         self.assertEqual(after["notes"], curated_notes)
         self.assertIn("10.1234/published-version", after["bibtex"])
-        self.assertEqual(updater.counts(data)["authored"], 15)
+        self.assertEqual(updater.counts(data)["authored"], 16)
 
     def test_approved_acknowledgment_candidate_import(self):
         data = load_data()
@@ -239,7 +239,7 @@ class MergeRuleTests(unittest.TestCase):
         }
         stats = updater.merge_remote_records(data, candidates, [], today="2027-01-01")
         self.assertEqual(stats["approved_imported"], 1)
-        self.assertEqual(updater.counts(data)["authored"], 15)
+        self.assertEqual(updater.counts(data)["authored"], 16)
         self.assertEqual(updater.counts(data)["acknowledgments"], 3)
         self.assertEqual(candidates["candidates"], [])
 
